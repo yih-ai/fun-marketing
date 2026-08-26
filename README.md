@@ -1,4 +1,48 @@
-# vinext-starter
+# FUN PROJECT
+
+The production website is the committed static multi-page site in `docs/`.
+The `app/` vinext starter is not the production website and must not be selected
+as the Cloudflare Pages build target.
+
+## Cloudflare Pages Deployment
+
+Create the Cloudflare Pages project with **Git integration** and authorize the
+Cloudflare Workers and Pages GitHub App to access the private
+`yih-ai/fun-marketing` repository.
+
+Use these exact project settings:
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | `None` |
+| Production branch | `main` |
+| Build command | `exit 0` |
+| Build output directory | `docs` |
+| Root directory | `/` (repository root; leave the field blank) |
+| Node.js version | Not required; no Node build runs for the production site |
+| Environment variables | None |
+
+Cloudflare Pages deploys the existing HTML, CSS, images, and video directly
+from `docs/`. Every push to `main` triggers a production deployment. Other
+branches may use Cloudflare preview deployments.
+
+The production site is a static multi-page website, not an SPA. Existing
+directory routes such as `/about/`, `/services/`, and `/work/` each contain an
+`index.html`, so no SPA fallback or `_redirects` file is required. `docs/404.html`
+is the custom not-found page.
+
+After the first successful `*.pages.dev` deployment, add `funmkt.com` from the
+Pages project's **Custom domains** tab. Connecting an apex domain requires the
+domain to be an active Cloudflare zone. Review and preserve all Google Workspace
+MX, SPF, DKIM, DMARC, and verification records before any later nameserver or
+DNS change. DNS changes are intentionally not part of this repository migration.
+
+Once Cloudflare has deployed successfully and before changing repository
+visibility, confirm that the Cloudflare GitHub App has explicit access to the
+repository. The repository can then be changed to Private without interrupting
+automatic deployments.
+
+## Legacy vinext starter
 
 A clean full-stack starter running on
 [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
