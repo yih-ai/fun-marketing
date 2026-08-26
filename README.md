@@ -4,38 +4,41 @@ The production website is the committed static multi-page site in `docs/`.
 The `app/` vinext starter is not the production website and must not be selected
 as the Cloudflare Pages build target.
 
-## Cloudflare Pages Deployment
+## Cloudflare Git Deployment (Workers Static Assets)
 
-Create the Cloudflare Pages project with **Git integration** and authorize the
-Cloudflare Workers and Pages GitHub App to access the private
+Create the Cloudflare project with **Git integration** and authorize the
+Cloudflare Workers GitHub App to access the private
 `yih-ai/fun-marketing` repository.
 
-Use these exact project settings:
+Cloudflare's current dashboard deploys new Git-connected static sites with
+Workers Static Assets. Use these exact project settings:
 
 | Setting | Value |
 | --- | --- |
-| Framework preset | `None` |
+| Project name | `fun-marketing` |
 | Production branch | `main` |
-| Build command | `exit 0` |
-| Build output directory | `docs` |
+| Build command | Leave blank |
+| Deploy command | `npx wrangler deploy` |
 | Root directory | `/` (repository root; leave the field blank) |
-| Node.js version | Not required; no Node build runs for the production site |
+| Node.js version | Uses the repository requirement, `>=22.13.0` |
 | Environment variables | None |
 
-Cloudflare Pages deploys the existing HTML, CSS, images, and video directly
-from `docs/`. Every push to `main` triggers a production deployment. Other
-branches may use Cloudflare preview deployments.
+The root `wrangler.jsonc` publishes the existing HTML, CSS, images, and video
+directly from `docs/`. Every push to `main` triggers a production deployment.
+Other branches may use Cloudflare preview deployments.
 
 The production site is a static multi-page website, not an SPA. Existing
 directory routes such as `/about/`, `/services/`, and `/work/` each contain an
-`index.html`, so no SPA fallback or `_redirects` file is required. `docs/404.html`
-is the custom not-found page.
+`index.html`, so no SPA fallback or `_redirects` file is required.
+`wrangler.jsonc` enables trailing-slash HTML handling and uses `docs/404.html`
+as the custom not-found page.
 
-After the first successful `*.pages.dev` deployment, add `funmkt.com` from the
-Pages project's **Custom domains** tab. Connecting an apex domain requires the
-domain to be an active Cloudflare zone. Review and preserve all Google Workspace
-MX, SPF, DKIM, DMARC, and verification records before any later nameserver or
-DNS change. DNS changes are intentionally not part of this repository migration.
+After the first successful `*.workers.dev` deployment, add `funmkt.com` from
+the Worker's **Settings > Domains & Routes** page. Connecting an apex domain
+requires the domain to be an active Cloudflare zone. Review and preserve all
+Google Workspace MX, SPF, DKIM, DMARC, and verification records before any
+later nameserver or DNS change. DNS changes are intentionally not part of this
+repository migration.
 
 Once Cloudflare has deployed successfully and before changing repository
 visibility, confirm that the Cloudflare GitHub App has explicit access to the
@@ -60,7 +63,8 @@ npm run dev
 npm run build
 ```
 
-This starter does not use `wrangler.jsonc`.
+The production static deployment uses the root `wrangler.jsonc`. The legacy
+vinext starter is not the production deployment target.
 
 ## Included Shape
 

@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "fun-marketing",
+  "compatibility_date": "2026-08-26",
+  "assets": {
+    "directory": "./docs",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
