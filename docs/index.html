@@ -18,6 +18,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&amp;family=DM+Mono:wght@400;500&amp;family=Noto+Sans+TC:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/hero-animation/1.png?v=1" as="image">
+  <link rel="preload" href="assets/hero-animation/2.png?v=1" as="image">
+  <link rel="preload" href="assets/hero-animation/3.png?v=1" as="image">
+  <link rel="preload" href="assets/hero-animation/4.png?v=1" as="image">
+  <link rel="preload" href="assets/hero-animation/5.png?v=1" as="image">
+  <link rel="preload" href="assets/hero-animation/6.png?v=1" as="image">
+  <link rel="preload" href="assets/hero-animation/7.png?v=1" as="image">
+  <link rel="stylesheet" href="assets/hero-animation/hero.css?v=1">
+  <script src="assets/hero-animation/hero.js?v=1" defer></script>
   <style>
     :root {
       --navy: #112f50;
@@ -244,18 +253,27 @@
   <div class="mobile-nav" id="mobile-navigation" aria-hidden="true"><a href="work/">WORK</a><a href="services/">SERVICES</a><a href="about/">ABOUT</a><a href="contact/">START A PROJECT ↗</a></div>
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <figure class="hero-media">
-        <div class="hero-artwork">
-          <video class="hero-artwork__video" autoplay muted playsinline preload="metadata" poster="assets/creative-marketing-hero.png?v=2" aria-label="FUN PROJECT creative marketing team illustration">
-            <source src="assets/video/hero.mp4?v=8" type="video/mp4">
-          </video>
-        </div>
-      </figure>
-      <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow">FUN PROJECT · CREATIVE CONSULTANCY</p>
-        <h1 id="hero-title"><span><i>讓品牌</i></span><span><i>被感受。</i></span></h1>
-        <div class="hero-support"><p>台北品牌行銷與創意顧問團隊，<br>為餐飲、生活風格與體驗品牌打造策略、內容與品牌體驗。</p><p class="hero-service-line">BRAND STRATEGY · CONTENT · PR · EXPERIENCE</p><a class="text-link" href="#selected-work">EXPLORE OUR WORK ↘</a></div>
+    <section class="approved-hero" aria-labelledby="hero-title">
+      <div class="approved-hero-stage" role="img" aria-label="FUN PROJECT 團隊與服務逐步組成的線稿插畫">
+        <img class="approved-hero-frame" src="assets/hero-animation/1.png?v=1" alt="" data-frame="1">
+        <img class="approved-hero-frame" src="assets/hero-animation/2.png?v=1" alt="" data-frame="2">
+        <img class="approved-hero-frame" src="assets/hero-animation/3.png?v=1" alt="" data-frame="3">
+        <img class="approved-hero-frame" src="assets/hero-animation/4.png?v=1" alt="" data-frame="4">
+        <img class="approved-hero-frame" src="assets/hero-animation/5.png?v=1" alt="" data-frame="5">
+        <img class="approved-hero-frame" src="assets/hero-animation/6.png?v=1" alt="" data-frame="6">
+        <img class="approved-hero-frame" src="assets/hero-animation/7.png?v=1" alt="" data-frame="7">
+      </div>
+      <div class="approved-hero-copy">
+        <p class="approved-hero-eyebrow approved-hero-copy-item" data-hero-copy="eyebrow">FUN PROJECT · CREATIVE CONSULTANCY</p>
+        <h1 id="hero-title">
+          <span class="approved-hero-headline-mask"><span class="approved-hero-headline approved-hero-copy-item" data-hero-copy="line-one">讓品牌</span></span>
+          <span class="approved-hero-headline-mask"><span class="approved-hero-headline approved-hero-headline--accent approved-hero-copy-item" data-hero-copy="line-two">被感受。</span></span>
+        </h1>
+        <p class="approved-hero-description approved-hero-copy-item" data-hero-copy="description">台北品牌行銷與創意顧問團隊，<br>為餐飲、生活風格與體驗品牌打造策略、內容與品牌體驗。</p>
+      </div>
+      <div class="approved-hero-bottom">
+        <p class="approved-hero-meta approved-hero-copy-item" data-hero-copy="meta">BRAND STRATEGY · CONTENT · PR · EXPERIENCE</p>
+        <a class="approved-hero-link approved-hero-copy-item" data-hero-copy="cta" href="#selected-work">EXPLORE OUR WORK <span aria-hidden="true">↘</span></a>
       </div>
     </section>
 
@@ -442,37 +460,6 @@
       row.addEventListener('focus', () => activateService(row.dataset.service));
     });
 
-    const motionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const heroVideo = document.querySelector('.hero-artwork__video');
-    if (heroVideo) {
-      if (motionReduced) {
-        heroVideo.pause();
-        heroVideo.removeAttribute('autoplay');
-      } else {
-        let hasEnteredHero = false;
-        let replayReady = false;
-        const playHeroVideo = () => {
-          heroVideo.currentTime = 0;
-          const playback = heroVideo.play();
-          if (playback) playback.catch(() => {});
-        };
-        heroVideo.addEventListener('ended', () => heroVideo.pause());
-        const heroVideoObserver = new IntersectionObserver(([entry]) => {
-          const isVisible = entry.isIntersecting && entry.intersectionRatio >= .35;
-          const hasLeft = !entry.isIntersecting || entry.intersectionRatio <= .08;
-          if (isVisible && (!hasEnteredHero || replayReady)) {
-            playHeroVideo();
-            hasEnteredHero = true;
-            replayReady = false;
-          } else if (hasLeft) {
-            heroVideo.pause();
-            if (!hasEnteredHero) heroVideo.currentTime = 0;
-            replayReady = hasEnteredHero;
-          }
-        }, { threshold: [0, .08, .35] });
-        heroVideoObserver.observe(document.querySelector('.hero-media'));
-      }
-    }
     const menuButton = document.querySelector('.menu-toggle');
     const mobileNav = document.querySelector('.mobile-nav');
     const setMenu = (open) => {
