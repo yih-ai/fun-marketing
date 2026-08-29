@@ -5,9 +5,10 @@
   const timing = {
     // Layers remain on one shared canvas.  The final character flows into the
     // props, then architecture, instead of stopping between each detail.
-    frames: [550, 1820, 2990, 4160, 5330, 6150, 7025],
-    frameDurations: [1300, 1200, 1200, 1200, 1300, 1300, 1900],
-    text: { eyebrow: 200, lineOne: 550, lineTwo: 1200, description: 1600, meta: 5100, cta: 5350 },
+    frames: [550, 1600, 2990, 4160, 5330, 5700, 6550],
+    frameDurations: [1300, 1200, 1200, 1200, 1300, 1100, 1250],
+    // The business context arrives before the artwork starts building.
+    text: { eyebrow: 0, lineOne: 200, lineTwo: 330, english: 380, description: 430, meta: 500, cta: 560 },
     settleDuration: 1000,
   };
   const frames = [...hero.querySelectorAll('.approved-hero-frame')];
@@ -15,6 +16,7 @@
     eyebrow: hero.querySelector('[data-hero-copy="eyebrow"]'),
     lineOne: hero.querySelector('[data-hero-copy="line-one"]'),
     lineTwo: hero.querySelector('[data-hero-copy="line-two"]'),
+    english: hero.querySelector('[data-hero-copy="english"]'),
     description: hero.querySelector('[data-hero-copy="description"]'),
     meta: hero.querySelector('[data-hero-copy="meta"]'),
     cta: hero.querySelector('[data-hero-copy="cta"]'),

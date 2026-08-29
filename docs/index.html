@@ -28,8 +28,8 @@
   <link rel="preload" href="assets/hero-animation/5.png?v=1" as="image">
   <link rel="preload" href="assets/hero-animation/6.png?v=1" as="image">
   <link rel="preload" href="assets/hero-animation/7.png?v=1" as="image">
-  <link rel="stylesheet" href="assets/hero-animation/hero.css?v=21">
-  <script src="assets/hero-animation/hero.js?v=13" defer></script>
+  <link rel="stylesheet" href="assets/hero-animation/hero.css?v=22">
+  <script src="assets/hero-animation/hero.js?v=14" defer></script>
   <style>
     /* Critical first paint: Hero artwork cannot flash before its animation CSS
        and deferred script are both ready to begin the staged reveal. */
@@ -186,7 +186,7 @@
     .service-row p { max-width: 570px; margin: 0; color: #cbc7bf; font-size: 16px; line-height: 1.8; }
     .service-row-list { align-self: center; color: #cbc7bf; font: 400 14px/1.95 var(--mono); letter-spacing: .035em; }
     .services-link { margin-top: 48px; color: var(--ivory); }
-    .service-preview { position: absolute; z-index: 1; top: 11%; right: 4%; width: 34vw; height: 78%; opacity: .14; pointer-events: none; }
+    .service-preview { position: absolute; z-index: 1; top: 20%; right: 5%; width: 26vw; height: 60%; opacity: .11; pointer-events: none; }
     .service-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.025); transition: opacity .75s ease, transform .85s var(--ease); }
     .service-preview img.is-active { opacity: 1; transform: scale(1); }
 
@@ -267,6 +267,135 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .motion-ready .reveal, .motion-ready .image-reveal { opacity: 1; transform: none; clip-path: none; }
     }
+
+    /* Homepage clarity pass: Chinese leads the information hierarchy; English
+       remains an editorial accent rather than the primary reading path. */
+    main { display: flex; flex-direction: column; }
+    .approved-hero { order: 1; }
+    .home-services { order: 2; }
+    .who-we-work-with { order: 3; }
+    .philosophy { order: 4; }
+    .approach { order: 5; }
+    .five-senses { order: 6; }
+    .closing { order: 7; }
+
+    .eyebrow { font-size: 17px; font-weight: 500; }
+    .display { font-weight: 500; }
+    .home-services { min-height: 0; }
+    .services-title { max-width: 760px; color: var(--ivory); font-family: var(--sans); font-size: clamp(42px, 4.2vw, 56px); font-weight: 500; letter-spacing: -.04em; line-height: 1.18; }
+    .services-intro { max-width: 600px; margin: -30px 0 54px; color: #d8d4cc; font-size: 20px; line-height: 1.75; }
+    .service-row { grid-template-columns: 54px minmax(0, 1.2fr) minmax(230px, .8fr); padding: 32px 0; }
+    .service-row strong { font-family: var(--sans); font-size: clamp(25px, 2.25vw, 34px); font-weight: 500; letter-spacing: -.035em; line-height: 1.35; }
+    .service-row p { margin-top: 12px; font-size: 18px; line-height: 1.72; }
+    .service-row-list { align-self: center; font-family: var(--sans); font-size: 17px; font-weight: 400; letter-spacing: .01em; line-height: 1.7; }
+    .services-link { color: var(--ivory); font-size: 16px; }
+
+    .who-heading h2,
+    .approach-intro h2,
+    .five-senses .display,
+    .closing h2 { font-family: var(--sans); font-size: clamp(42px, 4vw, 52px); font-weight: 500; letter-spacing: -.04em; line-height: 1.24; }
+    .who-copy { font-size: 18px; line-height: 1.76; }
+    .who-lead { font-size: 21px; font-weight: 500; line-height: 1.7; }
+    .who-industries span { font-family: var(--sans); font-size: 18px; font-weight: 400; }
+    .philosophy-copy .cn-lead { font-size: 21px; font-weight: 500; line-height: 1.7; }
+    .philosophy-copy .support { font-size: 18px; line-height: 1.76; }
+    .approach-intro .copy { font-size: 19px; font-weight: 400; line-height: 1.75; }
+    .process-item p { font-size: 17px; line-height: 1.72; }
+    .senses-heading > div > p { font-size: 19px; line-height: 1.75; }
+    .sense-card-copy p { font-size: 17px; line-height: 1.68; }
+    .closing-copy { font-size: 19px; line-height: 1.75; }
+    .closing .eyebrow { margin-bottom: 28px; }
+    .closing .text-link { font-size: 18px; }
+    .closing .text-link small { display: block; margin-top: 7px; color: #cbc7bf; font-size: 10px; letter-spacing: .08em; }
+
+    @media (max-width: 767px) {
+      .eyebrow { font-size: 14px; }
+      .section-shell { padding: 88px 6vw; }
+      .services-title { font-size: clamp(32px, 9.5vw, 38px); line-height: 1.28; }
+      .services-intro { margin: -22px 0 40px; font-size: 18px; line-height: 1.72; }
+      .service-row { grid-template-columns: 30px 1fr; gap: 10px; padding: 29px 0; }
+      .service-row small { font-size: 14px; }
+      .service-row strong { font-size: 24px; }
+      .service-row p { font-size: 17px; line-height: 1.7; }
+      .service-row-list { grid-column: 2; margin-top: 15px; font-size: 16px; line-height: 1.65; }
+      .services-link { margin-top: 36px; font-size: 16px; }
+      .who-heading h2,
+      .approach-intro h2,
+      .five-senses .display,
+      .closing h2 { font-size: clamp(32px, 9vw, 38px); line-height: 1.3; }
+      .who-copy { font-size: 17px; line-height: 1.72; }
+      .who-lead { font-size: 19px; line-height: 1.68; }
+      .who-industries span { font-size: 17px; }
+      .philosophy-copy .cn-lead { font-size: 19px; }
+      .philosophy-copy .support,
+      .approach-intro .copy,
+      .process-item p,
+      .senses-heading > div > p,
+      .sense-card-copy p,
+      .closing-copy { font-size: 17px; line-height: 1.72; }
+    }
+
+    /* Five Senses uses native scrolling only. Vertical wheel input always
+       belongs to the page; horizontal movement is reserved for overflow and
+       native touchpad / touch gestures. */
+    .senses-controls[hidden] { display: none; }
+    .senses-carousel { --sense-size: clamp(240px, 28vw, 320px); margin-inline: -5vw; overflow: visible; }
+    .senses-controls { padding-bottom: 18px; }
+    .sense-arrow:disabled { cursor: default; opacity: .32; pointer-events: none; transform: none; }
+    .senses-track {
+      display: flex;
+      gap: clamp(16px, 1.7vw, 28px);
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: clamp(18px, 2.5vw, 38px) 5vw clamp(36px, 5vw, 72px);
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: 5vw;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-inline: contain;
+      scrollbar-width: none;
+      cursor: auto;
+      touch-action: pan-x pan-y;
+      user-select: auto;
+    }
+    .senses-track::-webkit-scrollbar { display: none; }
+    .sense-orbit-card,
+    .sense-orbit-card.is-active {
+      flex: 0 0 var(--sense-size);
+      scroll-snap-align: start;
+      opacity: 1;
+      transform: none;
+    }
+    .sense-orbit-image img,
+    .sense-orbit-card.is-active .sense-orbit-image img { filter: none; transform: none; }
+    @media (hover: hover) and (pointer: fine) {
+      .senses-track { cursor: auto; }
+      .senses-track:has(.sense-orbit-card:hover) .sense-orbit-card.is-active:not(:hover),
+      .sense-orbit-card:hover { opacity: 1; transform: none; }
+    }
+    @media (min-width: 1200px) {
+      .senses-carousel { --sense-size: auto; margin-inline: 0; }
+      .senses-controls { display: none !important; }
+      .senses-track {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        overflow: visible;
+        padding: 0;
+        scroll-snap-type: none;
+      }
+      .sense-orbit-card,
+      .sense-orbit-card.is-active { min-width: 0; }
+    }
+    @media (max-width: 767px) {
+      .senses-carousel { --sense-size: 84vw; margin-inline: -6vw; }
+      .senses-controls { padding: 0 6vw 10px; }
+      .senses-track {
+        gap: 16px;
+        padding: 20px 6vw 42px;
+        scroll-padding-inline: 6vw;
+        scroll-snap-type: x mandatory;
+      }
+    }
   </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"有趣企劃品牌行銷顧問有限公司","legalName":"有趣企劃品牌行銷顧問有限公司","alternateName":["FUN PROJECT","有趣企劃"],"url":"https://www.funmkt.com/","logo":"https://www.funmkt.com/assets/logo-nav.png","description":"有趣企劃品牌行銷顧問有限公司（FUN PROJECT）是台北品牌行銷與創意顧問團隊，專注品牌策略、內容企劃、社群、公關活動與品牌體驗。","sameAs":["https://www.instagram.com/funmkt.co/","https://www.facebook.com/profile.php?id=61565634557685"]}
@@ -274,12 +403,12 @@
 </head>
 <body>
   <nav class="top" aria-label="主要導覽">
-    <div class="nav-group nav-left"><a href="work/">WORK</a><a href="services/">SERVICES</a></div>
+    <div class="nav-group nav-left"><a href="work/">WORK／案例</a><a href="services/">服務</a></div>
     <a class="nav-logo" href="./" aria-label="FUN PROJECT 首頁"><img src="assets/logo-nav.png" alt="FUN PROJECT"></a>
-    <div class="nav-group nav-right"><a href="about/">ABOUT</a><a href="contact/">START A PROJECT ↗</a></div>
+    <div class="nav-group nav-right"><a href="about/">關於我們</a><a href="contact/">聊聊你的專案 ↗</a></div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-navigation" aria-label="開啟選單"></button>
   </nav>
-  <div class="mobile-nav" id="mobile-navigation" aria-hidden="true"><a href="work/">WORK</a><a href="services/">SERVICES</a><a href="about/">ABOUT</a><a href="contact/">START A PROJECT ↗</a></div>
+  <div class="mobile-nav" id="mobile-navigation" aria-hidden="true"><a href="work/">WORK／案例</a><a href="services/">服務</a><a href="about/">關於我們</a><a href="contact/">聊聊你的專案 ↗</a></div>
 
   <main>
     <section class="approved-hero" aria-labelledby="hero-title">
@@ -293,15 +422,19 @@
         <img class="approved-hero-frame" src="assets/hero-animation/7.png?v=1" alt="" data-frame="7">
       </div>
       <div class="approved-hero-copy">
-        <p class="approved-hero-eyebrow approved-hero-copy-item" data-hero-copy="eyebrow">MAKE YOUR BRAND FELT.</p>
+        <p class="approved-hero-eyebrow approved-hero-copy-item" data-hero-copy="eyebrow">FUN PROJECT｜台北品牌行銷與創意工作室</p>
         <h1 id="hero-title">
           <span class="approved-hero-headline-mask"><span class="approved-hero-headline approved-hero-copy-item" data-hero-copy="line-one">讓品牌</span></span>
           <span class="approved-hero-headline-mask"><span class="approved-hero-headline approved-hero-headline--accent approved-hero-copy-item" data-hero-copy="line-two">被感受。</span></span>
         </h1>
-        <p class="approved-hero-description approved-hero-copy-item" data-hero-copy="description"><span class="approved-hero-description--desktop">從品牌策略出發，整合內容企劃、社群、公關與品牌體驗，<br>協助餐飲、生活風格與體驗型品牌，<br>把想說的話說清楚。</span><span class="approved-hero-description--mobile">從品牌策略出發，整合內容企劃、<br>社群、公關與品牌體驗，<br>協助餐飲、生活風格與體驗型品牌，<br>把想說的話說清楚。</span></p>
+        <p class="approved-hero-english approved-hero-copy-item" data-hero-copy="english">MAKE YOUR BRAND FELT.</p>
+        <p class="approved-hero-description approved-hero-copy-item" data-hero-copy="description">從品牌策略、視覺設計、攝影影片，到社群廣告、公關 KOL 與品牌活動，我們協助餐飲、生活風格與體驗型品牌，把想說的話說清楚，也把它做出來。</p>
         <div class="approved-hero-bottom">
-        <p class="approved-hero-meta approved-hero-copy-item" data-hero-copy="meta">BRAND STRATEGY · CONTENT · SOCIAL · PR · EXPERIENCE</p>
-        <a class="approved-hero-link approved-hero-copy-item" data-hero-copy="cta" href="contact/">START A CONVERSATION <span aria-hidden="true">↗</span></a>
+          <p class="approved-hero-meta approved-hero-copy-item" data-hero-copy="meta">品牌策略｜視覺設計｜攝影影片｜社群廣告｜PR &amp; KOL｜品牌活動</p>
+          <div class="approved-hero-actions approved-hero-copy-item" data-hero-copy="cta">
+            <a class="approved-hero-link approved-hero-link--primary" href="#what-we-do">看看我們能做什麼 <span aria-hidden="true">↓</span><small>EXPLORE SERVICES</small></a>
+            <a class="approved-hero-link approved-hero-link--secondary" href="contact/">聊聊你的專案 <span aria-hidden="true">↗</span><small>START A CONVERSATION</small></a>
+          </div>
         </div>
       </div>
     </section>
@@ -309,28 +442,29 @@
     <section class="philosophy section-shell" aria-labelledby="intro-title">
       <div class="philosophy-grid">
         <div class="philosophy-media image-reveal"><figure><img src="assets/home/brand-philosophy/philosophy-01.png" alt="暖色建築光影與生活風格品牌氛圍" width="773" height="439" loading="lazy" decoding="async"></figure><figure><img src="assets/home/brand-philosophy/philosophy-02.png" alt="薄紗後的人物剪影與空間感受" width="775" height="440" loading="lazy" decoding="async"></figure></div>
-        <div class="philosophy-copy reveal"><p class="eyebrow">INTRO</p><h2 class="display" id="intro-title">Feeling attracts.<br>Facts <span style="color:var(--terracotta)">convert.</span></h2><p class="cn-lead">感受，讓人願意靠近。<br>清楚的策略與內容，才讓人知道為什麼選擇你。</p><div class="support"><p>我們不從「今天要發什麼貼文」開始，而是先釐清品牌是誰、想吸引誰、現在真正需要解決什麼問題。</p><p>再把方向轉化成內容、影像、社群、公關、KOL 合作與實體體驗，讓每一次曝光都有目的，每一個接觸點都說著同一件事。</p></div></div>
+        <div class="philosophy-copy reveal"><p class="eyebrow">OUR POINT OF VIEW</p><h2 class="display" id="intro-title">Feeling attracts.<br>Facts <span style="color:var(--terracotta)">convert.</span></h2><p class="cn-lead">感受讓人靠近，清楚的策略讓人選擇。</p><div class="support"><p>我們不從「今天要發什麼貼文」開始。</p><p>我們先了解品牌是誰、想吸引誰，以及現在真正需要解決什麼問題。</p><p>再決定該做一組影像、一場活動、一個 Campaign，或重新整理品牌接下來的溝通方向。</p><p>好看的內容很重要，但更重要的是，每一次曝光都知道自己為什麼存在。</p></div></div>
       </div>
     </section>
 
-    <section class="home-services" aria-labelledby="services-title">
+    <section class="home-services" id="what-we-do" aria-labelledby="services-title">
       <div class="service-preview" aria-hidden="true"><img class="is-active" data-service-image="branding" src="assets/brand-strategy.jpg" alt=""><img data-service-image="content" src="assets/home/approach/approach-01.png" alt=""><img data-service-image="experience" src="assets/eram-case.png" alt=""></div>
       <div class="services-inner">
-        <p class="eyebrow reveal">WHAT WE DO</p><h2 class="display services-title reveal" id="services-title">Strategy, content<br>and experiences that work.</h2>
-        <a class="service-row reveal" href="services/brand-strategy/" data-service="branding"><small>01</small><div class="service-row-main"><strong>Brand Strategy</strong><h3>先把方向想清楚，再開始做。</h3><p>品牌定位、目標客群、溝通訊息與行銷方向，是後面所有內容的起點。我們先釐清品牌要被誰看見、希望留下什麼印象，以及這一次行銷真正要解決的問題。</p></div><div class="service-row-list">Brand Positioning<br>Audience &amp; Market Insight<br>Brand Narrative<br>Campaign Strategy<br>Marketing Planning</div></a>
-        <a class="service-row reveal" href="services/content-production/" data-service="content"><small>02</small><div class="service-row-main"><strong>Content &amp; Social</strong><h3>把策略變成真的有人會看的內容。</h3><p>從 campaign idea、文案、攝影、影片到社群內容，我們根據品牌目標與平台特性規劃，而不是為了固定發文而製作內容。</p></div><div class="service-row-list">Creative Concept<br>Photography<br>Film &amp; Short Video<br>Social Content<br>Copywriting<br>Campaign Planning</div></a>
-        <a class="service-row reveal" href="services/pr-event/" data-service="experience"><small>03</small><div class="service-row-main"><strong>PR &amp; Experience</strong><h3>讓品牌不只被看到，也真正被接觸。</h3><p>從媒體、KOL／KOC，到新品發表、品牌活動與 VIP 體驗，我們設計品牌與人真正發生互動的場合。</p></div><div class="service-row-list">Media Relations<br>KOL / KOC Collaboration<br>Press Event<br>Brand Launch<br>VIP Experience<br>Event Planning</div></a>
-        <a class="text-link services-link" href="services/">EXPLORE ALL SERVICES ↗</a>
+        <p class="eyebrow reveal">WHAT WE DO</p><h2 class="display services-title reveal" id="services-title">你可以找我們做什麼？</h2><p class="services-intro reveal">不一定要先知道自己需要哪一種服務。告訴我們品牌現在遇到的問題，我們會一起找出適合的做法。</p>
+        <a class="service-row reveal" href="services/brand-strategy/" data-service="branding"><small>01</small><div class="service-row-main"><strong>品牌策略與創意設計</strong><p>從品牌定位到實際看得見的設計，建立清楚、一致的品牌形象。</p></div><div class="service-row-list">品牌定位 · Campaign Concept · Key Visual · 平面設計 · 行銷素材</div></a>
+        <a class="service-row reveal" href="services/content-production/" data-service="content"><small>02</small><div class="service-row-main"><strong>攝影與影片內容</strong><p>把產品、空間與品牌個性，轉化成真正能使用在網站、社群與廣告上的內容。</p></div><div class="service-row-list">品牌攝影 · 產品攝影 · 形象影片 · Reels · Short Video</div></a>
+        <a class="service-row reveal" href="services/social-marketing/" data-service="content"><small>03</small><div class="service-row-main"><strong>社群與數位廣告</strong><p>不是只為了固定發文，而是根據品牌目標規劃內容、Campaign 與曝光方式。</p></div><div class="service-row-list">社群企劃 · Social Content · Copywriting · Digital Ads · Campaign</div></a>
+        <a class="service-row reveal" href="services/pr-event/" data-service="experience"><small>04</small><div class="service-row-main"><strong>公關、KOL 與品牌活動</strong><p>讓品牌從螢幕走進真實世界，創造媒體、消費者與品牌真正接觸的機會。</p></div><div class="service-row-list">Media Relations · KOL / KOC · Brand Launch · Press Event · VIP Event</div></a>
+        <a class="text-link services-link" href="services/">查看完整服務 →</a>
       </div>
     </section>
 
     <section class="who-we-work-with section-shell" aria-labelledby="who-title">
-      <div class="who-heading reveal"><p class="eyebrow">WHO WE WORK WITH</p><h2 class="display" id="who-title">We like brands<br>people can experience.</h2></div>
-      <div class="who-copy reveal"><p class="who-lead">我們特別關注那些不只是賣產品，而是在創造生活方式、空間、款待與體驗的品牌。</p><div class="who-industries"><span>Restaurant &amp; Hospitality</span><span>Lifestyle &amp; Retail</span><span>Beauty &amp; Wellness</span><span>Culture &amp; Experience</span></div><p>不同產業需要不同做法。我們不套用固定公式，而是從品牌本身、目標客群與真正的商業問題開始。</p></div>
+      <div class="who-heading reveal"><p class="eyebrow">WHO WE WORK WITH</p><h2 class="display" id="who-title">我們特別熟悉<br>這些品牌。</h2></div>
+      <div class="who-copy reveal"><p class="who-lead">餐飲、生活風格、香氛美妝、旅宿、空間與體驗型品牌。</p><div class="who-industries"><span>Restaurant &amp; Hospitality</span><span>Lifestyle &amp; Retail</span><span>Beauty &amp; Wellness</span><span>Culture &amp; Experience</span></div><p>這些品牌賣的不只是產品，而是消費者看見、使用、分享與記住它的方式。</p></div>
     </section>
 
     <section class="approach section-shell" aria-labelledby="approach-title">
-      <div class="approach-intro reveal"><div><p class="eyebrow">OUR APPROACH</p><h2 class="display" id="approach-title">From a business question<br>to something people can feel.</h2></div><div class="copy"><p>我們先確認品牌現在在哪裡、要對誰說話、想解決什麼問題，再決定策略與執行應該從哪裡開始。</p></div></div>
+      <div class="approach-intro reveal"><div><p class="eyebrow">OUR APPROACH</p><h2 class="display" id="approach-title">從問題出發，<br>做對品牌有用的事。</h2></div><div class="copy"><p>我們先確認品牌現在在哪裡、要對誰說話、想解決什麼問題，再決定策略與執行應該從哪裡開始。</p></div></div>
       <div class="approach-images image-reveal"><figure><img src="assets/home/approach/approach-01.png" alt="以便利貼整理品牌洞察與行銷方向" width="1448" height="1086" loading="lazy" decoding="async"></figure><figure><img src="assets/home/approach/approach-02.png" alt="團隊共同連結策略觀點的協作過程" width="1448" height="1086" loading="lazy" decoding="async"></figure></div>
       <div class="process reveal">
         <article class="process-item"><small>01</small><h3>Discover</h3><p>了解品牌現況、商業目標、客群與市場。不是急著想 campaign，而是先弄清楚真正需要解決的是什麼。</p></article>
@@ -368,7 +502,7 @@
       <div class="work-link-wrap"><a class="text-link" href="work/">VIEW SELECTED WORK ↗</a></div>
     </section>
 
-    <section class="closing" aria-labelledby="closing-title"><h2 class="display reveal" id="closing-title">Got a project?<br>Tell us what you're<br>trying to <em>solve.</em></h2><div class="closing-copy reveal"><p>你不需要先準備一份完整的 brief。<br>告訴我們品牌現在在哪裡、正在遇到什麼問題，以及接下來想往哪裡走。</p><p>我們可以從那裡開始。</p><a class="text-link" href="contact/">START A CONVERSATION →</a></div></section>
+    <section class="closing" aria-labelledby="closing-title"><div><p class="eyebrow reveal">LET'S TALK</p><h2 class="display reveal" id="closing-title">有一個品牌問題，<br>正在想怎麼開始？</h2></div><div class="closing-copy reveal"><p>不需要先整理成完整 brief。告訴我們品牌現在的狀況、想解決的問題，以及你正在考慮的方向，我們可以一起聊聊。</p><a class="text-link" href="contact/">聊聊你的專案 ↗<small>START A CONVERSATION</small></a></div></section>
   </main>
 
   <footer class="footer"><span>FUN PROJECT — 有趣企劃品牌行銷顧問有限公司<br>BRAND STRATEGY · RESTAURANT MARKETING · CONTENT · SOCIAL · PR &amp; EXPERIENCE</span><div class="footer-links"><a href="https://www.instagram.com/funmkt.co/" target="_blank" rel="noopener noreferrer" aria-label="FUN PROJECT Instagram">INSTAGRAM ↗</a><a href="https://www.facebook.com/profile.php?id=61565634557685" target="_blank" rel="noopener">FACEBOOK ↗</a></div></footer>
@@ -388,6 +522,9 @@
 
     const sensesTrack = document.querySelector('.senses-track');
     const senseCards = [...document.querySelectorAll('.sense-orbit-card')];
+    const sensesControls = document.querySelector('.senses-controls');
+    const previousSenseButton = document.querySelector('.sense-arrow--prev');
+    const nextSenseButton = document.querySelector('.sense-arrow--next');
     const senseMotionReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let activeSenseIndex = 0;
     let senseScrollFrame = 0;
@@ -409,89 +546,50 @@
       setActiveSense(closestIndex);
       senseScrollFrame = 0;
     };
-    const scrollToSense = (index, behavior = senseMotionReduced ? 'auto' : 'smooth') => {
-      const nextIndex = Math.max(0, Math.min(senseCards.length - 1, index));
-      const targetLeft = senseCards[nextIndex].offsetLeft + senseCards[nextIndex].offsetWidth / 2 - sensesTrack.clientWidth / 2;
-      sensesTrack.scrollTo({ left: targetLeft, behavior });
-      setActiveSense(nextIndex);
+    const sensesCanScroll = () => sensesTrack.scrollWidth > sensesTrack.clientWidth + 2;
+    const getSenseStep = () => {
+      const gap = Number.parseFloat(getComputedStyle(sensesTrack).gap) || 0;
+      return senseCards[0].getBoundingClientRect().width + gap;
     };
-    sensesTrack.addEventListener('scroll', () => {
-      if (!senseScrollFrame) senseScrollFrame = requestAnimationFrame(updateActiveSense);
-    }, { passive: true });
-    sensesTrack.addEventListener('wheel', (event) => {
-      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-      const maxScroll = sensesTrack.scrollWidth - sensesTrack.clientWidth;
-      const canScroll = event.deltaY > 0 ? sensesTrack.scrollLeft < maxScroll - 1 : sensesTrack.scrollLeft > 1;
-      if (canScroll) {
-        event.preventDefault();
-        sensesTrack.scrollLeft += event.deltaY;
-      }
-    }, { passive: false });
-    let senseDragging = false;
-    let senseDragStart = 0;
-    let senseScrollStart = 0;
-    let senseMouseX = null;
-    const senseHoverEnabled = window.matchMedia('(hover: hover) and (pointer: fine)');
-    sensesTrack.addEventListener('pointerenter', (event) => {
-      if (senseHoverEnabled.matches && event.pointerType === 'mouse') senseMouseX = event.clientX;
-    });
-    sensesTrack.addEventListener('pointerdown', (event) => {
-      if (event.pointerType !== 'mouse') return;
-      event.preventDefault();
-      senseDragging = true;
-      senseDragStart = event.clientX;
-      senseScrollStart = sensesTrack.scrollLeft;
-      sensesTrack.classList.add('is-dragging');
-      sensesTrack.setPointerCapture(event.pointerId);
-    });
-    sensesTrack.addEventListener('pointermove', (event) => {
-      if (event.pointerType !== 'mouse') return;
-      if (senseDragging) {
-        sensesTrack.scrollLeft = senseScrollStart - (event.clientX - senseDragStart);
-        senseMouseX = event.clientX;
+    const updateSenseControls = () => {
+      const canScroll = sensesCanScroll();
+      sensesControls.hidden = !canScroll;
+      if (!canScroll) {
+        setActiveSense(0);
         return;
       }
-      if (!senseHoverEnabled.matches || senseMouseX === null) return;
-      const mouseDelta = event.clientX - senseMouseX;
-      if (Math.abs(mouseDelta) >= .5) {
-        sensesTrack.scrollLeft -= mouseDelta * 1.15;
-        senseMouseX = event.clientX;
-      }
-    });
-    const finishSenseDrag = () => {
-      if (!senseDragging) return;
-      senseDragging = false;
-      sensesTrack.classList.remove('is-dragging');
-      updateActiveSense();
-      scrollToSense(activeSenseIndex);
+      const maxScroll = sensesTrack.scrollWidth - sensesTrack.clientWidth;
+      previousSenseButton.disabled = sensesTrack.scrollLeft <= 1;
+      nextSenseButton.disabled = sensesTrack.scrollLeft >= maxScroll - 1;
     };
-    sensesTrack.addEventListener('pointerup', finishSenseDrag);
-    sensesTrack.addEventListener('pointercancel', finishSenseDrag);
-    sensesTrack.addEventListener('pointerleave', () => {
-      senseMouseX = null;
-      if (!senseDragging) updateActiveSense();
-    });
-    sensesTrack.addEventListener('dragstart', (event) => event.preventDefault());
-    senseCards.forEach((card, index) => {
-      card.addEventListener('pointerenter', () => {
-        if (senseHoverEnabled.matches && !senseDragging) setActiveSense(index);
+    const moveSenseCards = (direction) => {
+      if (!sensesCanScroll()) return;
+      sensesTrack.scrollBy({
+        left: direction * getSenseStep(),
+        behavior: senseMotionReduced ? 'auto' : 'smooth',
       });
-      card.addEventListener('pointerleave', () => {
-        if (senseHoverEnabled.matches && !senseDragging) updateActiveSense();
+    };
+    sensesTrack.addEventListener('scroll', () => {
+      if (!senseScrollFrame) senseScrollFrame = requestAnimationFrame(() => {
+        updateActiveSense();
+        updateSenseControls();
       });
-    });
-    document.querySelector('.sense-arrow--prev').addEventListener('click', () => scrollToSense(activeSenseIndex - 1));
-    document.querySelector('.sense-arrow--next').addEventListener('click', () => scrollToSense(activeSenseIndex + 1));
+    }, { passive: true });
+    previousSenseButton.addEventListener('click', () => moveSenseCards(-1));
+    nextSenseButton.addEventListener('click', () => moveSenseCards(1));
     sensesTrack.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
-        scrollToSense(activeSenseIndex + (event.key === 'ArrowRight' ? 1 : -1));
+        moveSenseCards(event.key === 'ArrowRight' ? 1 : -1);
       }
     });
-    window.addEventListener('resize', updateActiveSense);
-    const centerInitialSense = () => scrollToSense(Math.floor(senseCards.length / 2), 'auto');
-    if (document.readyState === 'complete') requestAnimationFrame(centerInitialSense);
-    else window.addEventListener('load', () => requestAnimationFrame(centerInitialSense), { once: true });
+    const senseResizeObserver = new ResizeObserver(() => {
+      updateActiveSense();
+      updateSenseControls();
+    });
+    senseResizeObserver.observe(sensesTrack);
+    updateActiveSense();
+    updateSenseControls();
 
     const activateService = (name) => document.querySelectorAll('[data-service-image]').forEach((image) => image.classList.toggle('is-active', image.dataset.serviceImage === name));
     document.querySelectorAll('.service-row').forEach((row) => {
