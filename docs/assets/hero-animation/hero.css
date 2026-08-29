@@ -26,6 +26,12 @@
   pointer-events: none;
 }
 
+@property --sweep-progress { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@property --plant-sweep { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@property --camera-sweep { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@property --props-sweep { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@property --architecture-sweep { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+
 .approved-hero-frame {
   position: absolute;
   inset: 0;
@@ -34,20 +40,90 @@
   height: 100%;
   max-width: none;
   object-fit: contain;
-  object-position: center;
+  /* Keep the complete illustration visible while using the far-right canvas. */
+  object-position: right center;
+  --sweep-direction: to bottom;
+  --sweep-progress: 0%;
+  --reveal-duration: 1050ms;
   opacity: 0;
-  clip-path: inset(4% 0 0 0);
-  transform: translateY(4px) scale(1.004);
+  visibility: hidden;
+  transform: translateY(4px) scale(1.005);
   transform-origin: 54% 58%;
-  will-change: opacity, transform, clip-path;
-  transition: opacity 520ms var(--ease), transform 520ms var(--ease), clip-path 520ms var(--ease);
+  -webkit-mask-image: linear-gradient(var(--sweep-direction), #000 0 calc(var(--sweep-progress) - 10%), rgba(0, 0, 0, .5) var(--sweep-progress), transparent calc(var(--sweep-progress) + 10%) 100%);
+  -webkit-mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-image: linear-gradient(var(--sweep-direction), #000 0 calc(var(--sweep-progress) - 10%), rgba(0, 0, 0, .5) var(--sweep-progress), transparent calc(var(--sweep-progress) + 10%) 100%);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  will-change: opacity, transform, --sweep-progress;
+  transition: opacity 160ms ease-out, transform var(--reveal-duration) var(--ease), --sweep-progress var(--reveal-duration) var(--ease);
 }
 
 .approved-hero-frame.is-visible {
   opacity: 1;
-  clip-path: inset(0);
+  visibility: visible;
   transform: translateY(0) scale(1);
+  --sweep-progress: 112%;
 }
+
+/* The mask is an entrance-only device.  Completed layers are restored to the
+   untouched PNG so their ink cannot retain any feathering or pale regions. */
+.approved-hero-frame.is-revealed {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+/* A single narrow, directional edge travels across each character layer. */
+.approved-hero-frame[data-frame='1'] { --sweep-direction: to bottom; --reveal-duration: 1300ms; }
+.approved-hero-frame[data-frame='2'] { --sweep-direction: to top right; --reveal-duration: 1200ms; }
+.approved-hero-frame[data-frame='3'] { --sweep-direction: to bottom; --reveal-duration: 1200ms; }
+.approved-hero-frame[data-frame='4'] { --sweep-direction: to left bottom; --reveal-duration: 1200ms; }
+.approved-hero-frame[data-frame='5'] { --sweep-direction: to bottom; --reveal-duration: 1300ms; }
+
+.approved-hero-frame[data-frame='6'] {
+  --plant-sweep: 0%; --camera-sweep: 0%; --props-sweep: 0%; --reveal-duration: 1300ms;
+  -webkit-mask-image: linear-gradient(to top, #000 0 calc(var(--plant-sweep) - 10%), rgba(0, 0, 0, .5) var(--plant-sweep), transparent calc(var(--plant-sweep) + 10%) 100%), linear-gradient(to right, #000 0 calc(var(--camera-sweep) - 10%), rgba(0, 0, 0, .5) var(--camera-sweep), transparent calc(var(--camera-sweep) + 10%) 100%), linear-gradient(to top, #000 0 calc(var(--props-sweep) - 10%), rgba(0, 0, 0, .5) var(--props-sweep), transparent calc(var(--props-sweep) + 10%) 100%);
+  -webkit-mask-composite: source-over;
+  -webkit-mask-size: 18% 56%, 23% 20%, 15% 22%;
+  -webkit-mask-position: 80% 24%, 70% 72%, 86% 72%;
+  mask-image: linear-gradient(to top, #000 0 calc(var(--plant-sweep) - 10%), rgba(0, 0, 0, .5) var(--plant-sweep), transparent calc(var(--plant-sweep) + 10%) 100%), linear-gradient(to right, #000 0 calc(var(--camera-sweep) - 10%), rgba(0, 0, 0, .5) var(--camera-sweep), transparent calc(var(--camera-sweep) + 10%) 100%), linear-gradient(to top, #000 0 calc(var(--props-sweep) - 10%), rgba(0, 0, 0, .5) var(--props-sweep), transparent calc(var(--props-sweep) + 10%) 100%);
+  mask-composite: add;
+  mask-size: 18% 56%, 23% 20%, 15% 22%;
+  mask-position: 80% 24%, 70% 72%, 86% 72%;
+  transition: opacity 160ms ease-out, transform var(--reveal-duration) var(--ease), --plant-sweep var(--reveal-duration) var(--ease), --camera-sweep 900ms var(--ease) 100ms, --props-sweep 850ms var(--ease) 160ms;
+}
+.approved-hero-frame[data-frame='6'].is-visible { --plant-sweep: 112%; --camera-sweep: 112%; --props-sweep: 112%; }
+
+/* Layer seven completes the architectural background only. */
+.approved-hero-frame[data-frame='7'] {
+  --architecture-sweep: 0%;
+  --reveal-duration: 1400ms;
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0 calc(var(--architecture-sweep) - 10%), rgba(0, 0, 0, .5) var(--architecture-sweep), transparent calc(var(--architecture-sweep) + 10%) 100%);
+  -webkit-mask-size: 30% 70%;
+  -webkit-mask-position: 62% 0;
+  mask-image:
+    linear-gradient(to bottom, #000 0 calc(var(--architecture-sweep) - 10%), rgba(0, 0, 0, .5) var(--architecture-sweep), transparent calc(var(--architecture-sweep) + 10%) 100%);
+  mask-size: 30% 70%;
+  mask-position: 62% 0;
+  transition:
+    opacity 160ms ease-out,
+    transform var(--reveal-duration) var(--ease),
+    --architecture-sweep 1400ms var(--ease);
+}
+
+.approved-hero-frame[data-frame='7'].is-visible {
+  --architecture-sweep: 112%;
+}
+
+/* The service strip is not part of the homepage Hero.  The approved background
+   architecture remains visible while the embedded bottom icon row is excluded. */
+.approved-hero-frame[data-frame='7'] { clip-path: inset(0 0 16% 0); }
 
 .approved-hero-frame.is-settling { animation: approved-hero-settle 1s var(--ease) forwards; }
 .approved-hero-frame.is-breathing { animation: approved-hero-breath 10s ease-in-out 1.2s infinite alternate; }
@@ -56,15 +132,20 @@
   position: absolute;
   z-index: 2;
   top: clamp(76px, 15vh, 190px);
+  bottom: clamp(29px, 4.2vw, 72px);
   left: clamp(24px, 6vw, 112px);
   max-width: min(36vw, 500px);
-  padding: 12px 48px 28px 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 48px 0 0;
   background: linear-gradient(90deg, rgba(247,245,240,.96), rgba(247,245,240,.88) 58%, rgba(247,245,240,0));
 }
 
 .approved-hero-eyebrow,
 .approved-hero-meta,
 .approved-hero-link { font-family: var(--mono); letter-spacing: .09em; }
+
+.approved-hero-description--mobile { display: none; }
 
 .approved-hero-eyebrow {
   margin: 0 0 27px;
@@ -74,14 +155,19 @@
 
 .approved-hero-copy h1 {
   margin: 0;
-  font: 500 clamp(58px, 7vw, 124px)/.93 var(--serif);
+  font: 500 clamp(54px, 6.5vw, 115px)/.93 var(--serif);
   letter-spacing: -.075em;
 }
 
 .approved-hero-headline-mask {
   display: block;
-  overflow: hidden;
-  padding: 0 6px 8px 0;
+  /* The headline itself begins at opacity: 0, so this wrapper does not need to
+     crop its glyphs in order to hide the entrance animation.  Keeping it open
+     prevents the Chinese characters from being cut by the serif line box. */
+  overflow: visible;
+  margin: -.14em -.1em -.24em;
+  padding: .14em .1em .24em;
+  line-height: 1.08;
 }
 
 .approved-hero-headline {
@@ -96,11 +182,13 @@
 }
 
 .approved-hero-description {
-  max-width: 420px;
+  max-width: 460px;
   margin: 31px 0 0;
   color: var(--taupe);
   font-size: 17px;
   line-height: 1.85;
+  line-break: strict;
+  word-break: keep-all;
 }
 
 .approved-hero-copy-item {
@@ -125,14 +213,17 @@
 }
 
 .approved-hero-bottom {
-  position: absolute;
+  position: static;
   z-index: 2;
-  bottom: clamp(29px, 4.2vw, 72px);
-  left: clamp(24px, 6vw, 112px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  margin-top: clamp(42px, 5vh, 66px);
   gap: 19px;
+}
+
+@media (min-width: 768px) {
+  .approved-hero-bottom { padding-top: 24px; }
 }
 
 .approved-hero-meta {
@@ -169,37 +260,49 @@
   .approved-hero-copy { max-width: min(43vw, 470px); }
 }
 
+@media (max-height: 800px) and (min-width: 768px) {
+  .approved-hero-copy { top: 56px; bottom: 1px; }
+}
+
 @media (max-width: 767px) {
   .approved-hero { min-height: calc(100svh - 68px); }
-  .approved-hero-stage { top: auto; bottom: 48px; height: 53svh; }
+  .approved-hero-stage { inset: 0; height: auto; }
   .approved-hero-frame {
-    inset: 0 auto 0 -6%;
-    width: 112%;
-    height: 100%;
-    object-position: center bottom;
+    /* The landscape illustration is a composition layer, not a stacked block. */
+    inset: clamp(228px, 29svh, 270px) auto auto -34vw;
+    width: 150vw;
+    height: auto;
+    object-fit: initial;
+    object-position: initial;
     transform-origin: 50% 75%;
   }
   .approved-hero-copy {
     top: 52px;
+    bottom: 24px;
     right: 24px;
     left: 24px;
     max-width: 360px;
     padding: 0;
     background: transparent;
+    display: flex;
+    flex-direction: column;
   }
-  .approved-hero-eyebrow { margin-bottom: 20px; font-size: 9px; }
-  .approved-hero-copy h1 { font-size: clamp(50px, 16vw, 75px); }
-  .approved-hero-description { margin-top: 20px; font-size: 15px; line-height: 1.75; }
-  .approved-hero-bottom { bottom: 24px; left: 24px; gap: 11px; }
+  .approved-hero-eyebrow { order: 1; margin: 0 0 13px; color: var(--terracotta); font-size: 10.5px; }
+  .approved-hero-copy h1 { order: 2; font-size: clamp(45px, 11.3vw, 51px); line-height: 1.08; }
+  .approved-hero-headline-mask { margin: -.14em -.1em -.24em; padding: .14em .1em .24em; line-height: 1.1; }
+  .approved-hero-description { order: 3; margin-top: 16px; font-size: 16px; line-height: 1.7; }
+  .approved-hero-description--desktop { display: none; }
+  .approved-hero-description--mobile { display: inline; }
+  .approved-hero-bottom { order: 4; margin-top: auto; gap: 11px; }
   .approved-hero-meta { font-size: 9px; letter-spacing: .04em; }
-  .approved-hero-link { font-size: 12px; }
+  .approved-hero-link { font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .approved-hero-frame,
   .approved-hero-copy-item,
   .approved-hero-headline { transition: none !important; animation: none !important; }
-  .approved-hero-frame { opacity: 1; clip-path: none; transform: none; }
+  .approved-hero-frame { opacity: 1; visibility: visible; transform: none; -webkit-mask-image: none; mask-image: none; }
   .approved-hero-copy-item,
   .approved-hero-headline { opacity: 1; filter: none; transform: none; }
 }
