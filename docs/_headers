@@ -1,0 +1,26 @@
+# Cloudflare Workers Static Assets 自訂標頭（這個檔案不會被公開）
+# 文件：https://developers.cloudflare.com/workers/static-assets/headers/
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+# 圖片、動畫素材：瀏覽器快取 7 天（換圖時建議改檔名，或等 7 天自然更新）
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# CSS／JS 都有 ?v= 版本號：修改後記得把 HTML 裡的 ?v= 數字加 1
+/*.css
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/*.js
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/favicon.ico
+  Cache-Control: public, max-age=604800
+/apple-touch-icon.png
+  Cache-Control: public, max-age=604800
+
+# 不讓 workers.dev 預覽網址被搜尋引擎收錄（只收錄 www.funmkt.com）
+https://:project.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

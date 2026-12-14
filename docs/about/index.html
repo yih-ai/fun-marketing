@@ -1,552 +1,97 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>關於 FUN PROJECT｜品牌行銷與創意顧問團隊</title>
-  <meta name="description" content="認識 FUN PROJECT，一個專注品牌策略、內容、社群、公關與品牌體驗的創意顧問團隊，為餐飲與生活風格品牌打造有感的品牌溝通。">
-  <link rel="canonical" href="https://funmkt.com/about/">
-  <meta property="og:type" content="website"><meta property="og:title" content="關於 FUN PROJECT｜品牌行銷與創意顧問團隊"><meta property="og:description" content="專注品牌策略、內容、社群、公關與品牌體驗的創意顧問團隊。"><meta property="og:url" content="https://funmkt.com/about/"><meta property="og:image" content="https://funmkt.com/assets/about-team-illustration.jpg"><meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../site.css">
-  <style>
-    :root {
-      --about-navy: #102f52;
-      --about-orange: #b54b20;
-      --about-grey: #918b88;
-      --about-ink: #343434;
-    }
-
-    body {
-      background: #fff;
-    }
-
-    .about-hero {
-      position: relative;
-      height: 700px;
-      min-height: 0;
-      overflow: hidden;
-      background: #fff;
-    }
-
-    .about-hero::after {
-      content: '';
-      position: absolute;
-      z-index: 2;
-      left: -8%;
-      bottom: -102px;
-      width: 116%;
-      height: 172px;
-      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-      background: #f7f4ee;
-      transform: rotate(-.45deg);
-      transform-origin: center bottom;
-      pointer-events: none;
-    }
-
-    .about-wave {
-      position: absolute;
-      z-index: 0;
-      inset: 0;
-      background-image: url('../assets/about-waves.webp');
-      background-position: center bottom;
-      background-size: 100% calc(100% - 44px);
-      background-repeat: no-repeat;
-      pointer-events: none;
-    }
-
-    .about-copy {
-      position: absolute;
-      z-index: 3;
-      top: 48px;
-      left: 52%;
-      width: min(620px, 44vw);
-      margin: 0;
-      padding: 0;
-    }
-
-    .about-copy h1 {
-      margin: 0 0 24px;
-      color: var(--about-navy);
-      font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif;
-      font-size: 60px;
-      font-weight: 400;
-      font-optical-sizing: auto;
-      line-height: .95;
-      letter-spacing: -.045em;
-    }
-
-    .about-lead {
-      margin: 0 0 22px;
-      color: var(--about-orange);
-      font-size: 20px;
-      line-height: 1.13;
-    }
-
-    .about-body {
-      max-width: 600px;
-      color: var(--about-grey);
-      font-size: 15px;
-      line-height: 1.4;
-    }
-
-    .about-body p {
-      margin: 0 0 14px;
-    }
-
-    .team-section {
-      margin-top: -1px;
-      padding: clamp(78px, 7vw, 112px) 6vw clamp(80px, 8vw, 132px);
-      background: #f7f4ee;
-      color: var(--about-ink);
-    }
-
-    .team-kicker {
-      display: grid;
-      grid-template-columns: auto 1fr minmax(260px, 340px);
-      align-items: start;
-      gap: 32px;
-      color: #8b7971;
-      font-size: 12px;
-      letter-spacing: .22em;
-      line-height: 1.35;
-      text-transform: uppercase;
-    }
-
-    .team-rule {
-      height: 1px;
-      margin-top: 7px;
-      background: #857c78;
-    }
-
-    .about-collective {
-      display: grid;
-      grid-template-columns: minmax(280px, .86fr) minmax(380px, 1.14fr);
-      gap: clamp(54px, 7vw, 118px);
-      align-items: center;
-      margin: clamp(54px, 6vw, 90px) 2vw 0;
-    }
-
-    .about-collective__content h2 {
-      margin: 0;
-      color: var(--about-navy);
-      font-family: 'Cormorant Garamond', Garamond, 'Times New Roman', serif;
-      font-size: clamp(58px, 5.3vw, 88px);
-      font-weight: 400;
-      font-optical-sizing: auto;
-      line-height: 1;
-      letter-spacing: -.045em;
-    }
-
-    .about-collective__content p {
-      max-width: 620px;
-      margin: 34px 0 0;
-      color: #6e6662;
-      font-size: clamp(16px, 1.25vw, 20px);
-      line-height: 1.45;
-    }
-
-    .about-collective__art {
-      position: relative;
-      width: min(100%, 640px);
-      margin: 0;
-      justify-self: end;
-    }
-
-    .about-collective__art img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1;
-      object-fit: contain;
-      pointer-events: none;
-    }
-
-    .team-art-base {
-      opacity: .2;
-      filter: grayscale(1) contrast(.84);
-      transition: opacity .42s ease, filter .42s ease;
-    }
-
-    .team-art-member {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      opacity: 0;
-      filter: contrast(1.08);
-      transform: none;
-      transition: opacity .4s ease, transform .46s cubic-bezier(.22, 1, .36, 1), filter .4s ease;
-    }
-
-    .team-art-member--anya { transform-origin: 30% 61%; }
-    .team-art-member--bear { transform-origin: 55% 31%; }
-    .team-art-member--may { transform-origin: 73% 66%; }
-
-    .about-collective__art[data-active-member='anya'] .team-art-member--anya,
-    .about-collective__art[data-active-member='bear'] .team-art-member--bear,
-    .about-collective__art[data-active-member='may'] .team-art-member--may {
-      opacity: 1;
-      filter: contrast(1.16);
-      transform: none;
-    }
-
-    .about-collective__art:has(.team-hotspot:focus-visible) .team-art-base {
-      opacity: .16;
-    }
-
-    .team-hotspot {
-      position: absolute;
-      z-index: 2;
-      padding: 0;
-      border: 0;
-      appearance: none;
-      background: transparent;
-      cursor: pointer;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .team-hotspot--anya {
-      top: 26%;
-      left: 9%;
-      width: 40%;
-      height: 54%;
-      clip-path: polygon(0 12%, 60% 0, 82% 24%, 100% 72%, 88% 100%, 0 100%);
-    }
-
-    .team-hotspot--bear {
-      z-index: 3;
-      top: 4%;
-      left: 32%;
-      width: 46%;
-      height: 46%;
-      clip-path: polygon(24% 0, 72% 0, 100% 40%, 88% 100%, 18% 100%, 0 48%);
-    }
-
-    .team-hotspot--may {
-      top: 34%;
-      left: 48%;
-      width: 44%;
-      height: 54%;
-      clip-path: polygon(35% 0, 84% 12%, 100% 64%, 88% 100%, 0 100%, 10% 38%);
-    }
-
-    .team-hotspot:focus-visible {
-      outline: 2px solid var(--about-orange);
-      outline-offset: 3px;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .team-hotspot:hover { background: rgba(255,255,255,.025); }
-    }
-
-    .motion-ready .about-collective__art {
-      opacity: 0;
-      transform: translateY(24px) scale(.98);
-    }
-
-    .motion-ready .about-collective__art.is-visible {
-      opacity: 1;
-      transform: none;
-      transition: opacity .85s ease, transform .95s cubic-bezier(.22, 1, .36, 1);
-    }
-
-    .team-grid {
-      display: block;
-      max-width: 1120px;
-      margin: clamp(88px, 8vw, 124px) auto 0;
-    }
-
-    .team-member {
-      text-align: center;
-    }
-
-    .team-profile__inner {
-      transition: opacity .42s ease, transform .42s cubic-bezier(.22, 1, .36, 1);
-    }
-
-    .team-profile__inner.is-changing {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-
-    .motion-ready .team-member {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-
-    .motion-ready .team-member.is-visible {
-      opacity: 1;
-      transform: none;
-      transition: opacity .85s ease, transform .95s cubic-bezier(.22, 1, .36, 1);
-    }
-
-    .team-photo {
-      width: 260px;
-      height: 242px;
-      margin: 0 auto 22px;
-      background-image: url('../assets/about-team-reference.png');
-      background-repeat: no-repeat;
-      background-size: 1469px 817px;
-    }
-
-    .team-photo--anya {
-      background-position: -265px -95px;
-    }
-
-    .team-photo--bear {
-      background-position: -662px -95px;
-    }
-
-    .team-photo--may {
-      height: 258px;
-      background-position: -661px -446px;
-    }
-
-    .team-member h3 {
-      margin: 0 0 9px;
-      font-family: Arial, sans-serif;
-      font-size: 30px;
-      font-weight: 400;
-      letter-spacing: .02em;
-      text-transform: uppercase;
-    }
-
-    .team-member p {
-      margin: 0;
-      color: #aa9671;
-      font-size: 17px;
-      line-height: 1.45;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    @media (max-width: 1250px) and (min-width: 801px) {
-      .about-copy {
-        left: 48%;
-        width: 48vw;
-      }
-    }
-
-    @media (max-width: 1100px) and (min-width: 801px) {
-      .team-grid { max-width: 760px; }
-    }
-
-    @media (max-width: 800px) {
-      .about-hero {
-        height: auto;
-        min-height: 820px;
-      }
-
-      .about-hero::after {
-        left: -15%;
-        bottom: -62px;
-        width: 130%;
-        height: 112px;
-      }
-
-      .about-wave {
-        background-size: auto 62%;
-        background-position: 35% bottom;
-        opacity: .8;
-      }
-
-      .about-copy {
-        position: relative;
-        top: auto;
-        left: auto;
-        width: auto;
-        margin: 0;
-        padding: 72px 7vw 360px;
-      }
-
-      .about-copy h1 {
-        margin-bottom: 28px;
-        font-size: clamp(52px, 16vw, 68px);
-      }
-
-      .about-lead {
-        font-size: 17px;
-      }
-
-      .about-body {
-        font-size: 15px;
-      }
-
-      .team-kicker {
-        grid-template-columns: auto 1fr;
-      }
-
-      .team-kicker span:last-child {
-        grid-column: 1 / -1;
-      }
-
-      .about-collective {
-        grid-template-columns: 1fr;
-        gap: 44px;
-        margin-inline: 0;
-      }
-
-      .about-collective__art {
-        width: min(100%, 620px);
-        justify-self: center;
-      }
-
-      .team-grid { max-width: 100%; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .motion-ready .about-collective__art,
-      .motion-ready .team-member { opacity: 1; transform: none; transition: none; }
-      .team-profile__inner { transition: none; }
-      .about-collective__art img,
-      .about-collective__art::before { transition: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>關於有趣企劃｜台北品牌行銷與數位顧問團隊｜有趣企劃 FUN PROJECT</title>
+<meta name="description" content="有趣企劃 FUN PROJECT（有趣企劃品牌行銷顧問有限公司）是台北的品牌行銷與數位顧問團隊，以「氛圍敘事」與五感方法，從品牌策略、內容與公關，到官網、會員經營與數據，服務餐飲與生活風格品牌。">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://www.funmkt.com/about/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="有趣企劃 FUN PROJECT"><meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="關於有趣企劃｜台北品牌行銷與數位顧問團隊｜有趣企劃 FUN PROJECT"><meta property="og:description" content="有趣企劃 FUN PROJECT（有趣企劃品牌行銷顧問有限公司）是台北的品牌行銷與數位顧問團隊，以「氛圍敘事」與五感方法，從品牌策略、內容與公關，到官網、會員經營與數據，服務餐飲與生活風格品牌。"><meta property="og:url" content="https://www.funmkt.com/about/"><meta property="og:image" content="https://www.funmkt.com/assets/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#112f50">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__fpReady)document.documentElement.classList.add('reveal-all')},2500);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="/site.css?v=20261214h">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://www.funmkt.com/#organization","name":"有趣企劃 FUN PROJECT","alternateName":["FUN PROJECT","有趣企劃"],"legalName":"有趣企劃品牌行銷顧問有限公司","url":"https://www.funmkt.com/","logo":"https://www.funmkt.com/assets/brand/icon-512.png","image":"https://www.funmkt.com/assets/og-cover.jpg","email":"Anya@funmkt.com","slogan":"讓品牌被感受。","description":"有趣企劃 FUN PROJECT 是台北的品牌行銷與數位顧問團隊，從品牌定位、內容與公關，到官網、會員經營與數據分析，陪餐飲與生活風格品牌被看見、被記住，也讓顧客再回來。","areaServed":[{"@type":"City","name":"台北"},{"@type":"Country","name":"台灣"}],"sameAs":["https://www.instagram.com/funmkt.co/","https://www.facebook.com/profile.php?id=61565634557685"],"founder":{"@type":"Person","name":"Anya Ho","jobTitle":"創辦人・品牌策略"},"knowsAbout":["品牌策略","品牌行銷","餐飲行銷","餐廳開幕行銷","公關活動","KOL 行銷","社群行銷","品牌官網設計","會員經營","LINE 官方帳號","數據分析","流程自動化"],"hasOfferCatalog":{"@type":"OfferCatalog","name":"品牌行銷與數位服務","itemListElement":[{"@type":"OfferCatalog","name":"品牌與體驗","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"品牌策略顧問","url":"https://www.funmkt.com/services/brand-strategy/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"品牌內容製作","url":"https://www.funmkt.com/services/content-production/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"社群與整合行銷","url":"https://www.funmkt.com/services/social-marketing/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"公關活動與品牌體驗","url":"https://www.funmkt.com/services/pr-event/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"KOL／KOC 行銷","url":"https://www.funmkt.com/services/kol-marketing/"}}]},{"@type":"OfferCatalog","name":"數位與顧客經營","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"網站與數位體驗","url":"https://www.funmkt.com/services/web-digital/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"會員經營與 CRM","url":"https://www.funmkt.com/services/crm-membership/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"數據分析與流程自動化","url":"https://www.funmkt.com/services/data-automation/"}}]}]}},{"@type":"WebSite","@id":"https://www.funmkt.com/#website","url":"https://www.funmkt.com/","name":"有趣企劃 FUN PROJECT","inLanguage":"zh-Hant","publisher":{"@id":"https://www.funmkt.com/#organization"}},{"@type":"AboutPage","@id":"https://www.funmkt.com/about/#webpage","url":"https://www.funmkt.com/about/","name":"關於有趣企劃｜台北品牌行銷與數位顧問團隊｜有趣企劃 FUN PROJECT","inLanguage":"zh-Hant","isPartOf":{"@id":"https://www.funmkt.com/#website"},"about":{"@id":"https://www.funmkt.com/#organization"},"mainEntity":{"@id":"https://www.funmkt.com/#organization"}},{"@type":"Person","name":"Anya Ho","jobTitle":"創辦人・品牌策略（Founder & Brand Strategy）","worksFor":{"@id":"https://www.funmkt.com/#organization"}},{"@type":"Person","name":"May Lin","jobTitle":"內容・媒體・Campaign（Content, Media & Campaign）","worksFor":{"@id":"https://www.funmkt.com/#organization"}},{"@type":"Person","name":"品牌攝影師","jobTitle":"攝影・影像製作（Photography & Visual Production）","worksFor":{"@id":"https://www.funmkt.com/#organization"}},{"@type":"Person","name":"Jimmy Wu","jobTitle":"AI 技術負責人（AI Tech Lead）","worksFor":{"@id":"https://www.funmkt.com/#organization"}},{"@type":"Person","name":"Hailey Ho","jobTitle":"數據分析・AI 應用（Data Analytics & AI Solutions）","worksFor":{"@id":"https://www.funmkt.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://www.funmkt.com/"},{"@type":"ListItem","position":2,"name":"關於我們","item":"https://www.funmkt.com/about/"}]}]}</script>
 </head>
 <body>
-  <nav class="top" aria-label="主要導覽">
-    <a class="brand" href="../" aria-label="FUN PROJECT 首頁">FUN PROJECT</a>
-    <div class="links">
-      <a href="../work/">WORK</a>
-      <a href="../services/">SERVICES</a>
-      <a href="../contact/">START A PROJECT ↗</a>
-    </div>
-  </nav>
-
-  <main>
-    <section class="about-hero" aria-labelledby="about-title">
-      <div class="about-wave" aria-hidden="true"></div>
-      <div class="about-copy">
-        <h1 id="about-title">About Us</h1>
-        <p class="about-lead">
-          為講究品味與氛圍的品牌，打造有溫度的行銷語言<br>
-          A Creative Consultancy for Tasteful Brands &amp; Experiences.
-        </p>
-        <div class="about-body">
-          <p>
-            我們擅長以「氛圍敘事」為核心<br>
-            整合影像、文字、社群與策略<br>
-            為品牌打造能被看見、也能被感知的存在感
-          </p>
-          <p>
-            我們服務的品牌涵蓋餐飲、生活風格、美學設計與體驗產業<br>
-            將每一次的合作化為一次感官旅程<br>
-            讓品牌不只擁有形象，更擁有靈魂
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section class="team-section" aria-labelledby="team-title">
-      <div class="team-kicker" aria-hidden="true">
-        <span>Fun Project</span>
-        <span class="team-rule"></span>
-        <span>A Creative Consultancy for<br>Tasteful Brands &amp; Experiences</span>
-      </div>
-
-      <div class="about-collective">
-        <div class="about-collective__content">
-          <h2 id="team-title">Our Team</h2>
-          <p>
-            Our team consists of qualified specialists who are ready to turn your ideas into reality.<br><br>
-            All our specialists are regularly trained and improve their skills for the best result for you.
-          </p>
-        </div>
-        <figure class="about-collective__art" data-active-member="anya">
-          <img class="team-art-base" src="../assets/about/team/team-all.png" width="1254" height="1254" alt="Hand-drawn illustration of the FUN PROJECT creative team collaborating across strategy, content and production">
-          <img class="team-art-member team-art-member--anya" src="../assets/about/team/team-anya.png" width="1254" height="1254" alt="" aria-hidden="true">
-          <img class="team-art-member team-art-member--bear" src="../assets/about/team/team-bear.png" width="1254" height="1254" alt="" aria-hidden="true">
-          <img class="team-art-member team-art-member--may" src="../assets/about/team/team-may.png" width="1254" height="1254" alt="" aria-hidden="true">
-          <button class="team-hotspot team-hotspot--anya" type="button" data-team-member="anya" aria-label="Show Anya Ho profile" aria-controls="team-profile" aria-pressed="true"></button>
-          <button class="team-hotspot team-hotspot--bear" type="button" data-team-member="bear" aria-label="Show Bear profile" aria-controls="team-profile" aria-pressed="false"></button>
-          <button class="team-hotspot team-hotspot--may" type="button" data-team-member="may" aria-label="Show May Lin profile" aria-controls="team-profile" aria-pressed="false"></button>
-        </figure>
-      </div>
-
-      <div class="team-grid" id="team-profile" aria-live="polite">
-        <article class="team-member">
-          <div class="team-profile__inner">
-            <div class="team-photo team-photo--anya" role="img" aria-label="Anya Ho"></div>
-            <h3>Anya Ho</h3>
-            <p>Founder &amp; Brand Strategy</p>
-          </div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    FUN PROJECT
-    <span><a href="../contact/">WORK WITH US →</a></span>
-  </footer>
-  <script>
-    document.documentElement.classList.add('motion-ready');
-    const teamRevealElements = document.querySelectorAll('.about-collective__art, .team-member');
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      teamRevealElements.forEach((element) => element.classList.add('is-visible'));
-    } else {
-      const teamObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: .18, rootMargin: '0px 0px -6% 0px' });
-      teamRevealElements.forEach((element) => teamObserver.observe(element));
-    }
-
-    const teamProfiles = {
-      anya: { name: 'Anya Ho', role: 'Founder & Brand Strategy', photoClass: 'team-photo--anya' },
-      bear: { name: 'Bear H.', role: 'Visual Content & Production', photoClass: 'team-photo--bear' },
-      may: { name: 'May Lin', role: 'Content, Media & Campaign', photoClass: 'team-photo--may' }
-    };
-    const teamHotspots = [...document.querySelectorAll('.team-hotspot')];
-    const teamProfileInner = document.querySelector('.team-profile__inner');
-    const teamIllustration = document.querySelector('.about-collective__art');
-    const teamPhoto = teamProfileInner.querySelector('.team-photo');
-    const teamName = teamProfileInner.querySelector('h3');
-    const teamRole = teamProfileInner.querySelector('p');
-    const reducedTeamMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let activeTeamMember = 'anya';
-    let teamTransitionTimer;
-
-    const renderTeamProfile = (member) => {
-      if (!teamProfiles[member] || member === activeTeamMember) return;
-      teamIllustration.dataset.activeMember = member;
-      teamHotspots.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.teamMember === member)));
-      const updateProfile = () => {
-        const profile = teamProfiles[member];
-        teamPhoto.className = `team-photo ${profile.photoClass}`;
-        teamPhoto.setAttribute('aria-label', profile.name);
-        teamName.textContent = profile.name;
-        teamRole.textContent = profile.role;
-        activeTeamMember = member;
-        teamProfileInner.classList.remove('is-changing');
-      };
-
-      clearTimeout(teamTransitionTimer);
-      if (reducedTeamMotion) {
-        updateProfile();
-      } else {
-        teamProfileInner.classList.add('is-changing');
-        teamTransitionTimer = window.setTimeout(updateProfile, 210);
-      }
-    };
-
-    teamHotspots.forEach((button) => button.addEventListener('click', () => renderTeamProfile(button.dataset.teamMember)));
-  </script>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header" id="top">
+<div class="hd-inner wrap">
+<a class="hd-logo" href="/" aria-label="有趣企劃 FUN PROJECT 首頁"><img src="/assets/brand/logo-horizontal-ivory.svg" width="164" height="51" alt="有趣企劃 FUN PROJECT"></a>
+<nav class="hd-nav" aria-label="主要導覽"><ul>
+<li class="has-menu"><button class="nav-link nav-trigger" type="button" aria-expanded="false" aria-controls="menu-services">服務<i class="caret" aria-hidden="true"></i></button><div class="mega" id="menu-services"><div class="mega-inner wrap">
+<div class="mega-intro"><span class="label">Services</span><p class="h3">從品牌被感受，到顧客再回來。</p><div class="links"><a class="link" href="/services/">服務總覽 <span class="arr">→</span></a><a class="link" href="/services/process/">合作流程 <span class="arr">→</span></a></div></div>
+<div><h3>品牌與體驗</h3><ul><li><a href="/services/brand-strategy/"><strong>品牌策略顧問</strong><span>定位、核心價值與溝通策略</span></a></li><li><a href="/services/content-production/"><strong>品牌內容製作</strong><span>攝影、影片、短影音與 AI 影音</span></a></li><li><a href="/services/social-marketing/"><strong>社群與整合行銷</strong><span>Instagram、Campaign 與數位廣告</span></a></li><li><a href="/services/pr-event/"><strong>公關活動與品牌體驗</strong><span>媒體鑑賞會、新品發表與開幕活動</span></a></li><li><a href="/services/kol-marketing/"><strong>KOL／KOC 行銷</strong><span>人選策略與合作管理</span></a></li></ul></div>
+<div><h3>數位與顧客經營</h3><ul><li><a href="/services/web-digital/"><strong>網站與數位體驗</strong><span>品牌官網、多語網站、線上訂購與 SEO</span></a></li><li><a href="/services/crm-membership/"><strong>會員經營與 CRM</strong><span>LINE OA 會員、顧客分群與回購</span></a></li><li><a href="/services/data-automation/"><strong>數據分析與流程自動化</strong><span>營收儀表板、LINE Bot、自動報表與 AI 客服</span></a></li></ul></div>
+</div></div></li>
+<li class="has-menu"><button class="nav-link nav-trigger" type="button" aria-expanded="false" aria-controls="menu-industries">產業<i class="caret" aria-hidden="true"></i></button><div class="mega" id="menu-industries"><div class="mega-inner wrap">
+<div class="mega-intro"><span class="label">Industries</span><p class="h3">我們特別熟悉的品牌。</p><div class="links"><a class="link" href="/industries/">產業總覽 <span class="arr">→</span></a></div></div>
+<div><h3>產業</h3><ul><li><a href="/industries/restaurant/"><strong>餐飲品牌</strong><span>開幕行銷、會員回訪與營收分析</span></a></li><li><a href="/industries/lifestyle-beauty/"><strong>美容、SPA 與生活風格品牌</strong><span>香氛、美容、生活選品與體驗型品牌</span></a></li></ul></div>
+<div><h3>其他產業</h3><ul><li><a href="/industries/"><strong>零售、B2B 與更多產業</strong><span>從品牌現況與想解決的問題開始聊</span></a></li><li><a href="/work/"><strong>看案例</strong><span>依產業與服務篩選</span></a></li></ul></div>
+</div></div></li>
+<li><a class="nav-link" href="/work/">案例</a></li>
+<li><a class="nav-link" href="/insights/">觀點</a></li>
+<li><a class="nav-link" href="/about/">關於我們</a></li>
+</ul></nav>
+<a class="btn hd-cta" href="/contact/">聊聊你的專案</a>
+<a class="hd-burger" href="#mobile-menu" role="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="開啟選單"><span></span><span></span></a>
+</div>
+</header>
+<nav class="mobile-menu" id="mobile-menu" aria-label="手機選單">
+<ul class="mm-list">
+<li><details><summary>服務<i class="caret" aria-hidden="true"></i></summary><div class="mm-sub"><a href="/services/">服務總覽</a><h3>品牌與體驗</h3><a href="/services/brand-strategy/">品牌策略顧問</a><a href="/services/content-production/">品牌內容製作</a><a href="/services/social-marketing/">社群與整合行銷</a><a href="/services/pr-event/">公關活動與品牌體驗</a><a href="/services/kol-marketing/">KOL／KOC 行銷</a><h3>數位與顧客經營</h3><a href="/services/web-digital/">網站與數位體驗</a><a href="/services/crm-membership/">會員經營與 CRM</a><a href="/services/data-automation/">數據分析與流程自動化</a><a href="/services/process/">合作流程</a></div></details></li>
+<li><details><summary>產業<i class="caret" aria-hidden="true"></i></summary><div class="mm-sub"><a href="/industries/">產業總覽</a><a href="/industries/restaurant/">餐飲品牌</a><a href="/industries/lifestyle-beauty/">美容、SPA 與生活風格品牌</a></div></details></li>
+<li><a href="/work/">案例</a></li>
+<li><a href="/insights/">觀點</a></li>
+<li><a href="/about/">關於我們</a></li>
+</ul>
+<div class="mm-foot"><a class="btn" href="/contact/">聊聊你的專案 <span class="arr">→</span></a><a class="btn btn--line line-only" data-line="inquiry" href="/contact/"><span data-line-icon></span>用 LINE 洽詢</a><a class="link" href="mailto:Anya@funmkt.com">Anya@funmkt.com</a><a class="mm-close" href="#top">關閉選單</a></div>
+</nav>
+<main id="main">
+<section class="page-hero"><div class="wrap">
+<nav aria-label="麵包屑"><ol class="crumbs"><li><a href="/">首頁</a></li><li aria-current="page">關於我們</li></ol></nav>
+<div class="ph-grid">
+<div><h1><span class="kw">關於有趣企劃・台北品牌行銷與數位顧問</span><span class="big"><span class="ln"><span style="--d:0.05s">為講究品味與氛圍的品牌，</span></span><span class="ln"><span style="--d:0.17s">打造有溫度的行銷語言。</span></span></span></h1><p class="en-sub en">A creative consultancy for tasteful brands &amp; experiences.</p></div>
+<div class="ph-side"><p class="def">有趣企劃 FUN PROJECT（有趣企劃品牌行銷顧問有限公司）是台北的品牌行銷與數位顧問團隊，從品牌策略、內容與公關，到官網、會員經營與數據，服務餐飲與生活風格品牌。</p></div>
+</div>
+<div class="ph-figure" style="display:grid;place-items:center;padding-block:clamp(40px,6vw,96px);background:var(--paper)"><img src="/assets/brand/logo-stacked.svg" width="560" height="231" alt="有趣企劃 FUN PROJECT 直式標誌" style="width:min(70%,560px)" data-reveal></div>
+</div></section><section class="section"><div class="wrap split"><figure class="media" data-reveal style="aspect-ratio:4 / 5"><img src="/assets/img/brand-poster-560.webp" srcset="/assets/img/brand-poster-560.webp 560w, /assets/img/brand-poster-1100.webp 1100w" sizes="(min-width: 861px) 40vw, 100vw" width="1100" height="1375" alt="有趣企劃的品牌海報：Strategy、Atmosphere、Storytelling" loading="lazy" decoding="async"></figure>
+<div style="align-self:center"><span class="label" data-reveal>Our story</span><p class="h2" data-reveal style="margin-top:20px">以「氛圍敘事」為核心。</p><div class="prose" data-reveal style="margin-top:24px"><p>我們擅長以「氛圍敘事」為核心，整合影像、文字、社群與策略，為品牌打造能被看見、也能被感知的存在感。</p><p>我們服務的品牌涵蓋餐飲、生活風格、美學設計與體驗產業，將每一次的合作化為一次感官旅程，讓品牌不只擁有形象，更擁有靈魂。</p><p>品牌被感受之後，我們也用官網、會員經營與數據，陪品牌把顧客留下來。</p></div></div></div></section>
+<section class="section section--sand"><div class="wrap split"><div><span class="label" data-reveal>Our point of view</span><p data-reveal style="margin-top:24px;font:italic 400 clamp(44px,6vw,92px)/1.02 var(--serif)">Feeling attracts.<br><span class="accent">Facts convert.</span></p></div><div style="align-self:end"><p class="h3" data-reveal>感受讓人靠近，清楚的策略讓人選擇。</p><div class="prose" data-reveal style="margin-top:20px"><p>我們不從「今天要發什麼貼文」開始。我們先了解品牌是誰、想吸引誰，以及現在真正需要解決什麼問題，再決定該做一組影像、一場活動、一個 Campaign，或重新整理品牌接下來的溝通方向。</p><p>好看的內容很重要，但更重要的是，每一次曝光都知道自己為什麼存在。</p></div></div></div></section>
+<section class="section section--dark" id="method"><div class="wrap"><div class="sec-head"><span class="label" data-reveal><span class="zh">我們的方法</span> — Our approach</span><div><h2 class="h2" data-reveal style="--d:.08s">從問題出發，<br>做對品牌有用的事。</h2><p class="lead" data-reveal style="--d:.16s">我們先確認品牌現在在哪裡、要對誰說話、想解決什麼問題，再決定策略與執行應該從哪裡開始。</p></div></div><ol class="steps" style="--n:4"><li data-reveal style="--d:0.0s"><span class="en">Discover</span><h3>了解現況</h3><p>了解品牌現況、商業目標、客群與市場。不急著想 campaign，先弄清楚真正需要解決的是什麼。</p></li><li data-reveal style="--d:0.1s"><span class="en">Define</span><h3>確認方向</h3><p>確認品牌定位、核心訊息、溝通對象與行銷方向。知道要說什麼，也知道哪些事情現在不需要說。</p></li><li data-reveal style="--d:0.2s"><span class="en">Create</span><h3>做出來</h3><p>把策略變成看得見、用得到的內容與體驗：一組影像、一場活動、一個社群企劃。</p></li><li data-reveal style="--d:0.3s"><span class="en">Amplify</span><h3>擴散</h3><p>透過社群、公關、媒體、KOL 與合作，把內容送到真正需要看到它的人面前。</p></li></ol></div></section>
+<section class="section"><div class="wrap"><div class="senses">
+<div class="senses-pin"><span class="label" data-reveal>The five senses of branding</span><h2 class="h2" data-reveal style="--d:.08s;margin-top:18px">品牌不只有視覺。</h2><p class="lead" data-reveal style="--d:.16s">五感對我們來說，不是一套漂亮的形容詞，而是一個檢查品牌體驗的方式。從第一次看到品牌，到走進空間、拿到產品、看到內容、參加活動，每一個接觸點都會影響人們如何記住你。</p></div>
+<div class="senses-list"><div class="sense" data-reveal><span class="g" aria-hidden="true">視</span><h3>視覺<span class="en">Sight</span></h3><p>識別、影像、色彩、字體與空間，決定品牌第一眼被如何理解。</p></div><div class="sense" data-reveal><span class="g" aria-hidden="true">聲</span><h3>聲音<span class="en">Sound</span></h3><p>文字、語氣、音樂與說話方式，讓品牌在不同渠道仍然像同一個人。</p></div><div class="sense" data-reveal><span class="g" aria-hidden="true">嗅</span><h3>氣味<span class="en">Scent</span></h3><p>氣味與環境氛圍能快速連結記憶，特別是在餐飲、旅宿、香氛與實體空間。</p></div><div class="sense" data-reveal><span class="g" aria-hidden="true">味</span><h3>味覺<span class="en">Taste</span></h3><p>對餐飲與 hospitality 品牌而言，產品本身就是品牌體驗的一部分。</p></div><div class="sense" data-reveal><span class="g" aria-hidden="true">觸</span><h3>觸感<span class="en">Touch</span></h3><p>包裝、材質、菜單、產品與實體互動，決定品牌最後被拿在手上的感覺。</p></div></div>
+</div></div></section>
+<section class="section section--paper" id="team"><div class="wrap"><div class="sec-head"><span class="label" data-reveal><span class="zh">我們的團隊</span> — Team</span><div><h2 class="h2" data-reveal style="--d:.08s">精簡的團隊，直接的溝通。</h2><p class="lead" data-reveal style="--d:.16s">FUN PROJECT 集結品牌策略、內容公關、影像攝影，以及 AI 技術與數據分析專才。我們維持精簡直接的合作方式，讓真正參與策略的人，也參與後面的執行與數位落地。</p></div></div>
+<div class="team"><article class="member" data-reveal style="--d:0.00s"><figure class="media" data-reveal><img src="/assets/team/team-anya.webp?v=2" width="640" height="640" alt="Anya Ho 的手繪肖像" loading="lazy" decoding="async"></figure><div><h3>Anya Ho</h3><p class="role">創辦人・品牌策略<span class="en" style="display:block;color:var(--muted)">Founder &amp; Brand Strategy</span></p><p>負責品牌定位與策略方向，從第一次聊聊開始參與每個專案。</p></div></article><article class="member" data-reveal style="--d:0.08s"><figure class="media" data-reveal><img src="/assets/team/team-may.webp?v=2" width="640" height="640" alt="May Lin 的手繪肖像" loading="lazy" decoding="async"></figure><div><h3>May Lin</h3><p class="role">內容・媒體・Campaign<span class="en" style="display:block;color:var(--muted)">Content, Media &amp; Campaign</span></p><p>負責內容企劃、媒體關係與 Campaign 的規劃與執行。</p></div></article><article class="member" data-reveal style="--d:0.16s"><figure class="media" data-reveal><img src="/assets/team/team-photographer.webp?v=2" width="640" height="640" alt="品牌攝影師的手繪肖像" loading="lazy" decoding="async"></figure><div><h3>品牌攝影師</h3><p class="role">攝影・影像製作<span class="en" style="display:block;color:var(--muted)">Photography &amp; Visual Production</span></p><p>負責品牌形象、空間、料理與產品攝影，用光影與構圖拍出品牌的氣質與溫度。</p></div></article><article class="member" data-reveal style="--d:0.24s"><figure class="media" data-reveal><img src="/assets/team/team-jimmy.webp?v=2" width="640" height="640" alt="Jimmy Wu 的手繪肖像" loading="lazy" decoding="async"></figure><div><h3>Jimmy Wu</h3><p class="role">AI 技術負責人<span class="en" style="display:block;color:var(--muted)">AI Tech Lead</span></p><p>負責 AI 系統架構、LINE Bot 與流程自動化開發，把品牌數位工具打造成順手好用的營運系統。</p></div></article><article class="member" data-reveal style="--d:0.32s"><figure class="media" data-reveal><img src="/assets/team/team-hailey.webp?v=2" width="640" height="640" alt="Hailey Ho 的手繪肖像" loading="lazy" decoding="async"></figure><div><h3>Hailey Ho</h3><p class="role">數據分析・AI 應用<span class="en" style="display:block;color:var(--muted)">Data Analytics &amp; AI Solutions</span></p><p>負責營收儀表板、顧客數據分析與 AI 應用導入，讓品牌決策與會員經營都有清楚依據。</p></div></article></div></div></section>
+<section class="section"><div class="wrap split"><div><span class="label" data-reveal>Company</span><h2 class="h2" data-reveal style="margin-top:18px">公司資訊</h2></div><dl class="facts" data-reveal>
+<div><dt>公司全名</dt><dd>有趣企劃品牌行銷顧問有限公司</dd></div><div><dt>品牌名稱</dt><dd>有趣企劃 FUN PROJECT</dd></div><div><dt>所在地</dt><dd>台北</dd></div><div><dt>服務</dt><dd>品牌策略、內容製作、社群、公關活動、KOL；網站、會員經營、數據與流程自動化</dd></div><div><dt>Email</dt><dd><a href="mailto:Anya@funmkt.com">Anya@funmkt.com</a></dd></div><div><dt>LINE 官方帳號</dt><dd><a data-line="inquiry" href="https://line.me/R/ti/p/%40744hlyyt" target="_blank" rel="noopener noreferrer">@744hlyyt</a></dd></div><div><dt>社群</dt><dd><a href="https://www.instagram.com/funmkt.co/" target="_blank" rel="noopener noreferrer">Instagram</a>・<a href="https://www.facebook.com/profile.php?id=61565634557685" target="_blank" rel="noopener noreferrer">Facebook</a></dd></div>
+</dl></div></section>
+<section class="cta"><img class="cta-mark" src="/assets/brand/fp-mark-ivory.svg" width="694" height="805" alt="" aria-hidden="true" loading="lazy">
+<div class="wrap"><span class="label" data-reveal>Let's talk</span><h2 data-reveal style="--d:.08s">有一個品牌問題，<br>正在想怎麼開始？</h2><p data-reveal style="--d:.16s">不需要先整理成完整 brief。告訴我們品牌現在的狀況、想解決的問題，以及你正在考慮的方向，我們可以一起聊聊。</p>
+<div class="cta-actions" data-reveal style="--d:.24s"><a class="btn btn--light" href="/contact/">聊聊你的專案 <span class="arr">→</span></a><a class="btn btn--line line-only" data-line="inquiry" href="/contact/"><span data-line-icon></span>用 LINE 洽詢</a><a class="link" href="mailto:Anya@funmkt.com">Anya@funmkt.com</a></div></div></section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="ft-top">
+<div class="ft-brand"><img src="/assets/brand/logo-stacked-ivory.svg" width="210" height="86" alt="有趣企劃 FUN PROJECT" loading="lazy"><p>台北的品牌行銷與數位顧問團隊。陪餐飲與生活風格品牌被看見、被記住，也讓顧客再回來。</p></div>
+<div class="ft-cols">
+<details class="ft-col" open><summary>服務<i class="caret" aria-hidden="true"></i></summary><p class="ft-sub">品牌與體驗</p><ul><li><a href="/services/brand-strategy/">品牌策略顧問</a></li><li><a href="/services/content-production/">品牌內容製作</a></li><li><a href="/services/social-marketing/">社群與整合行銷</a></li><li><a href="/services/pr-event/">公關活動與品牌體驗</a></li><li><a href="/services/kol-marketing/">KOL／KOC 行銷</a></li></ul><p class="ft-sub">數位與顧客經營</p><ul><li><a href="/services/web-digital/">網站與數位體驗</a></li><li><a href="/services/crm-membership/">會員經營與 CRM</a></li><li><a href="/services/data-automation/">數據分析與流程自動化</a></li></ul><ul><li><a href="/services/">服務總覽</a></li></ul></details>
+<details class="ft-col" open><summary>產業<i class="caret" aria-hidden="true"></i></summary><ul><li><a href="/industries/">產業總覽</a></li><li><a href="/industries/restaurant/">餐飲品牌</a></li><li><a href="/industries/lifestyle-beauty/">美容、SPA 與生活風格品牌</a></li></ul></details>
+<details class="ft-col" open><summary>公司<i class="caret" aria-hidden="true"></i></summary><ul><li><a href="/work/">案例</a></li><li><a href="/insights/">觀點</a></li><li><a href="/about/">關於我們</a></li><li><a href="/services/process/">合作流程</a></li><li><a href="/contact/">聊聊你的專案</a></li></ul></details>
+<details class="ft-col" open><summary>聯絡<i class="caret" aria-hidden="true"></i></summary><ul><li><a href="mailto:Anya@funmkt.com">Anya@funmkt.com</a></li><li><a href="https://www.instagram.com/funmkt.co/" target="_blank" rel="noopener noreferrer">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61565634557685" target="_blank" rel="noopener noreferrer">Facebook</a></li><li class="line-only"><a data-line="inquiry" href="/contact/">LINE 洽詢</a></li><li><span>有趣企劃品牌行銷顧問有限公司</span></li><li><span>台北</span></li></ul></details>
+</div>
+</div>
+<div class="ft-bottom"><span>© 2026 有趣企劃品牌行銷顧問有限公司</span><span>讓品牌被感受。<span class="en"> Make your brand felt.</span></span></div>
+</div>
+</footer>
+<script src="/site.js?v=20261214g" defer></script>
 </body>
 </html>

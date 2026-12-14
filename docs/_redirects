@@ -1,0 +1,38 @@
+# Cloudflare Workers Static Assets 轉址規則（這個檔案不會被公開）
+# 文件：https://developers.cloudflare.com/workers/static-assets/redirects/
+# 注意：_redirects 不支援「網域層級」轉址，funmkt.com → www.funmkt.com 必須在 Cloudflare 後台設定
+
+# 1) 舊網址搬家（301 永久轉址）
+/services/restaurant-marketing/ /industries/restaurant/ 301
+/services/restaurant-marketing /industries/restaurant/ 301
+/services/digital-transformation/ /services/web-digital/ 301
+/services/digital-transformation /services/web-digital/ 301
+/approach/ /about/ 301
+/approach /about/ 301
+/thank-you.html /thank-you/ 301
+
+# 2) 沒有結尾斜線的網址改用 301（原本由 auto-trailing-slash 回 307）
+/about /about/ 301
+/services /services/ 301
+/work /work/ 301
+/contact /contact/ 301
+/industries /industries/ 301
+/insights /insights/ 301
+/services/process /services/process/ 301
+/industries/restaurant /industries/restaurant/ 301
+/industries/lifestyle-beauty /industries/lifestyle-beauty/ 301
+/services/brand-strategy /services/brand-strategy/ 301
+/services/content-production /services/content-production/ 301
+/services/social-marketing /services/social-marketing/ 301
+/services/pr-event /services/pr-event/ 301
+/services/kol-marketing /services/kol-marketing/ 301
+/services/web-digital /services/web-digital/ 301
+/services/crm-membership /services/crm-membership/ 301
+/services/data-automation /services/data-automation/ 301
+/work/huanhuan/ /work/ 301
+/work/huanhuan /work/ 301
+/work/thann /work/thann/ 301
+/work/eram /work/eram/ 301
+/work/argo-yacht-club /work/argo-yacht-club/ 301
+/work/le-clubhouse /work/le-clubhouse/ 301
+/thank-you /thank-you/ 301
