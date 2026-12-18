@@ -3170,3 +3170,6 @@ body.page-home .site-footer { display: block; background: var(--navy-deep); colo
   .orb-t { font-size: clamp(16px, 4.6vw, 19px); }
   .orb-n { font-size: 17px; }
 }
+
+/* v3.55 About 品牌海報：手機版變扁約 40% */
+@media (max-width:860px){ .ab-poster{aspect-ratio:4 / 3 !important} .ab-poster img{object-position:50% 42%} }
