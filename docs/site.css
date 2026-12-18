@@ -3022,3 +3022,12 @@ b.nw { display: inline-block; white-space: nowrap; font-weight: inherit; }
 
 /* v3.43 */
 .sensory-photo--primary { border: 0; box-shadow: 0 18px 40px rgba(42, 7, 12, .14); }
+
+/* v3.44 */
+.cap-list { margin-top: 18px; border-top: 1px solid rgba(42, 7, 12, .18); }
+.cap-list li { padding: 12px 0; border-bottom: 1px solid rgba(42, 7, 12, .18); }
+.cap-list a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; color: var(--navy); transition: color .25s ease; }
+.cap-list a span { font: 400 17px/1.5 var(--serif-tc); }
+.cap-list a small { flex: none; font-size: 13px; color: #6b5751; }
+.cap-list a:is(:hover, :focus-visible) { color: #af4b3a; }
+.cap-list em { display: block; margin-top: 2px; font-style: normal; font-size: 13.5px; line-height: 1.6; color: #514340; }
