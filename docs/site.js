@@ -1000,7 +1000,7 @@ const LINE = {
     feel.classList.add('is-swapping');
     setTimeout(() => {
       imgA.src = chip.dataset.imgA; imgA.alt = chip.dataset.altA || '';
-      imgB.src = chip.dataset.imgB; imgB.alt = chip.dataset.altB || '';
+      if (imgB && chip.dataset.imgB) { imgB.src = chip.dataset.imgB; imgB.alt = chip.dataset.altB || ''; }
       tag.textContent = chip.dataset.tag; copy.textContent = chip.dataset.copy;
       feel.classList.remove('is-swapping');
     }, 180);

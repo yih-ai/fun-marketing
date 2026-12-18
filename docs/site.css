@@ -3173,3 +3173,10 @@ body.page-home .site-footer { display: block; background: var(--navy-deep); colo
 
 /* v3.55 About 品牌海報：手機版變扁約 40% */
 @media (max-width:860px){ .ab-poster{aspect-ratio:4 / 3 !important} .ab-poster img{object-position:50% 42%} }
+
+/* v3.57 The Art：單張大圖 */
+.sm-photos--one { aspect-ratio: 4 / 3; }
+.sm-photos--one .sm-ph--a { inset: 0; width: 100%; height: 100%; }
+@media (max-width: 860px) { .sm-photos--one { aspect-ratio: 4 / 3; } }
+#sm-img-a[src*="sight-shadow"] { object-position: 50% 40%; }
+#sm-img-a[src*="hourglass"] { object-position: 50% 45%; }
