@@ -3054,6 +3054,12 @@ body.page-home .site-footer { display: block; background: var(--navy-deep); colo
   .founder-photo::after { inset: 12px; }
 }
 
+/* v3.48 創辦人照片：白邊＋迴紋針 */
+.founder-photo { padding: 14px 14px 44px; background: #fffaf4; border: 1px solid rgba(42, 7, 12, .1); box-shadow: 0 26px 50px -26px rgba(42, 7, 12, .45); rotate: -1.2deg; }
+.founder-photo::after { content: none; }
+.founder-photo .clip { position: absolute; z-index: 2; top: -34px; left: 40px; width: 28px; height: 74px; color: #7f6f69; }
+@media (max-width: 860px) { .founder-photo { padding: 10px 10px 32px; } .founder-photo .clip { top: -26px; left: 26px; width: 22px; height: 58px; } }
+
 /* v3.42：手機版五個層次＝橫向切換按鈕 */
 .sensory-caption-box .sensory-count { display: none; }
 @media (max-width: 960px) {
