@@ -1,3 +1,13 @@
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 400; font-display: swap; src: url('/assets/fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/dm-mono-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/dm-mono-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+/* v3.62 自架中文字型（SIL Open Font License） */
+@font-face { font-family: 'Noto Serif TC'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/serif-tc-400.4cfd40d1.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Serif TC'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/serif-tc-500.4cfd40d1.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Sans TC'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/sans-tc-400.4cfd40d1.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Sans TC'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/sans-tc-500.4cfd40d1.woff2') format('woff2'); }
 /* ==========================================================================
    有趣企劃 FUN PROJECT — 全站樣式（2026 改版）
    ──────────────────────────────────────────────────────────────────────────
@@ -2642,3 +2652,21 @@ html.intro-pending, html.intro-pending body { overflow: hidden; }
 
 /* v3.60 防垃圾欄位：所有表單都不顯示 */
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* v3.62 手機：感受／方法標籤換行，全部看得到 */
+@media (max-width: 860px) {
+  .sm-chips { flex-wrap: wrap; overflow: visible; margin-right: 0; padding-right: 0; }
+}
+/* v3.62 手機：LINE 改成小圓鈕，少蓋內容 */
+@media (max-width: 700px) {
+  .line-float { right: 14px; bottom: 14px; width: 50px; height: 50px; padding: 0; justify-content: center; gap: 0; }
+  .line-float span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .line-float svg { width: 24px; height: 24px; }
+}
+/* v3.62 表單焦點：清楚的外框 */
+.consult-form input:focus, .consult-form select:focus, .consult-form textarea:focus,
+.form input:focus, .form select:focus, .form textarea:focus { border-color: #af4b3a; box-shadow: 0 0 0 3px rgba(175, 75, 58, .28); outline: none; }
+/* v3.62 小編號：淺底用文字用紅 */
+.svc-row .num, .chapters .num { color: #af4b3a; }
+.section--sand .svc-row .num, .section--sand .chapters .num { color: #7e330f; }
+.section--dark .svc-row .num, .section--dark .chapters .num { color: #e98b78; }
