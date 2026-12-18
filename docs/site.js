@@ -978,3 +978,52 @@ const LINE = {
     io.observe(root);
   } else root.classList.add('is-in');
 })();
+
+/* v3.50 感受 × 驗證 */
+(() => {
+  const feel = document.querySelector('.sm-feel');
+  if (!feel) return;
+  const reduceM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const center = (chip) => {
+    const row = chip.parentElement;
+    if (row.scrollWidth <= row.clientWidth + 2) return;
+    row.scrollTo({ left: Math.max(0, chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2), behavior: reduceM ? 'auto' : 'smooth' });
+  };
+  const setSel = (chips, chip) => chips.forEach((c) => { const on = c === chip; c.classList.toggle('is-active', on); c.setAttribute('aria-selected', String(on)); c.tabIndex = on ? 0 : -1; });
+  const fChips = [...feel.querySelectorAll('.sm-chip')];
+  const imgA = document.getElementById('sm-img-a'), imgB = document.getElementById('sm-img-b');
+  const tag = document.getElementById('sm-tag'), copy = document.getElementById('sm-copy');
+  fChips.forEach((c) => { [c.dataset.imgA, c.dataset.imgB].forEach((u) => { if (u) { const im = new Image(); im.src = u; } }); });
+  const showFeel = (chip) => {
+    if (chip.classList.contains('is-active')) return;
+    setSel(fChips, chip); center(chip);
+    feel.classList.add('is-swapping');
+    setTimeout(() => {
+      imgA.src = chip.dataset.imgA; imgA.alt = chip.dataset.altA || '';
+      imgB.src = chip.dataset.imgB; imgB.alt = chip.dataset.altB || '';
+      tag.textContent = chip.dataset.tag; copy.textContent = chip.dataset.copy;
+      feel.classList.remove('is-swapping');
+    }, 180);
+  };
+  const fact = document.querySelector('.sm-fact');
+  const sChips = [...fact.querySelectorAll('.sm-chip')];
+  const showFact = (chip) => {
+    setSel(sChips, chip); center(chip);
+    fact.querySelectorAll('.sm-panel').forEach((p) => { const on = p.id === chip.getAttribute('aria-controls'); p.classList.toggle('is-active', on); p.hidden = !on; });
+  };
+  [[fChips, showFeel], [sChips, showFact]].forEach(([chips, fn]) => chips.forEach((c, i) => {
+    c.tabIndex = c.classList.contains('is-active') ? 0 : -1;
+    c.addEventListener('click', () => fn(c));
+    c.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') fn(c); });
+    c.addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!d) return; e.preventDefault();
+      const n = chips[(i + d + chips.length) % chips.length]; fn(n); n.focus();
+    });
+  }));
+  const st = document.getElementById('sense-method');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { st.classList.add('is-in'); io.disconnect(); } }), { threshold: 0.15 });
+    io.observe(st);
+  } else st.classList.add('is-in');
+})();
