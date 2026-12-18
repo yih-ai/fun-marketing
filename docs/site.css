@@ -2639,3 +2639,6 @@ html.intro-pending, html.intro-pending body { overflow: hidden; }
 /* 服務／產業頁：頂部主分類亮起 */
 .nav-link[aria-current="true"] { color: var(--ivory); }
 .nav-link[aria-current="true"]::after { transform: scaleX(1); transform-origin: left; }
+
+/* v3.60 防垃圾欄位：所有表單都不顯示 */
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
