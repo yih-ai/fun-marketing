@@ -667,6 +667,13 @@ const LINE = {
         r.setAttribute('aria-selected', String(on));
       });
       document.getElementById('layer-panel')?.setAttribute('aria-labelledby', row.id);
+      const sensoryCount = document.getElementById('sensory-count');
+      if (sensoryCount) sensoryCount.textContent = `${String(Number(row.dataset.senseIdx) + 1).padStart(2, '0')} / ${String(sensoryRows.length).padStart(2, '0')}`;
+      const sensoryList = row.parentElement;
+      if (sensoryList && getComputedStyle(sensoryList).flexDirection === 'row') {
+        const target = row.offsetLeft - (sensoryList.clientWidth - row.offsetWidth) / 2;
+        sensoryList.scrollTo({ left: Math.max(0, target), behavior: reduce ? 'auto' : 'smooth' });
+      }
       if (sensoryGlow && row.dataset.hue) sensoryGlow.style.setProperty('--glow-hue', row.dataset.hue);
       imgA?.parentElement?.classList.add('is-swapping');
       imgB?.parentElement?.classList.add('is-swapping');
