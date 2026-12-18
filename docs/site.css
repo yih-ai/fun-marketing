@@ -3162,3 +3162,11 @@ body.page-home .site-footer { display: block; background: var(--navy-deep); colo
   .sm-panel dl div { grid-template-columns: 1fr; gap: 2px; }
   .sm-end { margin-top: 36px; text-align: left; }
 }
+
+/* v3.51 */
+@media (max-width: 600px) {
+  .triptych-section { overflow-x: clip; }
+  .orbs-stage { --ow: min(115%, 483px); width: var(--ow); max-width: none; justify-self: start; margin: -22px 0 -26px calc((100% - var(--ow)) / 2); }
+  .orb-t { font-size: clamp(16px, 4.6vw, 19px); }
+  .orb-n { font-size: 17px; }
+}
