@@ -259,6 +259,7 @@ const LINE = {
   /* ========================================================================
      3. 全站共用：雙層彈簧阻尼游標＋按鈕微磁吸
      ======================================================================== */
+  window.addEventListener('touchstart', () => document.documentElement.classList.add('is-touch'), { once: true, passive: true });
   let cursorWrap = document.getElementById('fp-cursor');
   if (isFine && !reduce && !cursorWrap) {
     cursorWrap = document.createElement('div');

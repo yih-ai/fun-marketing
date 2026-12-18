@@ -3003,6 +3003,36 @@ b.nw { display: inline-block; white-space: nowrap; font-weight: inherit; }
 .closing-section .magnetic-cta .magnetic-cta-inner strong, .closing-section .magnetic-cta .magnetic-cta-inner small { transition: color .35s ease; }
 .closing-section .magnetic-cta:is(:hover, :focus-visible) .magnetic-cta-inner strong, .closing-section .magnetic-cta:is(:hover, :focus-visible) .magnetic-cta-inner small { color: var(--navy); }
 
+/* v3.45 */
+/* 觸控裝置一律不顯示自訂游標 */
+@media (hover: none), (pointer: coarse) { .fp-cursor { display: none !important; } }
+html.is-touch .fp-cursor { display: none !important; }
+/* 首頁頁尾＝內頁頁尾 */
+body.page-home .site-footer { display: block; background: var(--navy-deep); color: var(--ivory); border-top: 0; padding: clamp(64px, 8vw, 112px) 0 32px; gap: 0; }
+.ft-replay { margin-left: 18px; padding: 0; border: 0; background: none; font: inherit; color: var(--on-dark); cursor: pointer; border-bottom: 1px solid rgba(247, 243, 238, .25); }
+.ft-replay:hover { color: var(--ivory); border-bottom-color: var(--terracotta); }
+/* 頁尾底部留空，避免 LINE 浮動按鈕擋住文字 */
+.site-footer .ft-bottom { padding-bottom: 72px; }
+/* 表單個資告知、隱私權政策頁 */
+.form-privacy { margin: 4px 0 0; font-size: 12.5px; line-height: 1.7; color: #6b5751; }
+.form-privacy a, .form-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.legal { max-width: 46em; }
+.legal h2 { margin-top: 44px; font: 400 clamp(20px, 2vw, 26px)/1.45 var(--serif-tc); color: var(--navy); }
+.legal h2:first-child { margin-top: 0; }
+.legal p { margin-top: 12px; color: var(--body); font-size: 15.5px; line-height: 1.95; }
+@media (max-width: 860px) {
+  .hgallery-status { flex-wrap: wrap; white-space: normal; gap: 6px 16px; }
+  .hgallery-status > * { white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .fp-intro-location { display: none; }
+  .fp-intro-brand-mini { white-space: nowrap; }
+  .closing-direct { flex-direction: column; gap: 10px; letter-spacing: .12em; }
+  .closing-direct > span:not([class]):is(:nth-child(2), :nth-child(4)) { display: none; }
+  .closing-direct > * { white-space: nowrap; }
+  .ft-replay { display: block; margin: 10px 0 0; }
+}
+
 /* v3.42：手機版五個層次＝橫向切換按鈕 */
 .sensory-caption-box .sensory-count { display: none; }
 @media (max-width: 960px) {
