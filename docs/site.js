@@ -312,7 +312,7 @@ const LINE = {
         return;
       }
       setViewCursor(false);
-      const interactive = e.target.closest('a, button, summary, .tpanel, .sensory-row, .case-card, .svc-row');
+      const interactive = e.target.closest('a, button, summary, .tpanel, .method-row, .case-card, .svc-row');
       cursorWrap.classList.toggle('is-hover', Boolean(interactive));
     });
     document.addEventListener('pointerleave', () => {
@@ -371,11 +371,13 @@ const LINE = {
     { sense: 'touch', tag: 'TOUCH · ORIGIN',    cn: '產地直送的鮮度', desc: '從食材源頭到餐桌細節，每個接觸點都像同一個人。',   ms: 165 },
     { sense: 'sound', tag: 'SOUND · BISTRO',    cn: '聚會與對話溫度', desc: '創造媒體、KOL 與消費者真正走進品牌的時刻。',       ms: 165 },
     { sense: 'taste', tag: 'TASTE · PAIRING',   cn: '餐酒交織的餘韻', desc: '空間氣質先於語言，讓人願意為品牌多停留一刻。',     ms: 175 },
-    { sense: 'taste', tag: 'TASTE · FINALE',    cn: '留在心底的收尾', desc: '感受讓人靠近，清楚的策略讓人選擇。',               ms: 360 },
+    { sense: 'taste', tag: 'TASTE · FINALE',    cn: '留在心底的收尾', desc: '感受讓人靠近，策略讓人選擇。',               ms: 360 },
   ];
   const ACT1_MS = 1350;
   const MONTAGE_MS = SEQUENCE.reduce((sum, item) => sum + item.ms, 0);
   const ACT3_MS = 1400;
+  // ★ 開場動畫：false = 直接看到首頁內容（頁尾「重播開場」仍可播放）；true = 進站自動播放
+  const INTRO_AUTOPLAY = true;
   const TOTAL_MS = ACT1_MS + MONTAGE_MS + ACT3_MS;
   let introTimers = [];
   let introRaf = 0;
@@ -467,10 +469,10 @@ const LINE = {
       try {
         if (!document.referrer) return false;
         const ref = new URL(document.referrer);
-        return ref.origin === window.location.origin && ref.pathname !== '/' && ref.pathname !== '/index.html';
+        return ref.origin === window.location.origin && ref.pathname !== window.location.pathname && !/\/(index\.html)?$/.test(ref.pathname);
       } catch { return false; }
     })();
-    if (isReturningFromSubpage) {
+    if (isReturningFromSubpage || !INTRO_AUTOPLAY) {
       closeIntro(true);
     } else {
       const waiters = slides.slice(0, 6).map((img) => img.complete ? Promise.resolve() : new Promise((res) => {
@@ -504,7 +506,8 @@ const LINE = {
     const insetH = (1 - expandP) * 24;
     cinemaViewport.style.clipPath = `inset(${insetV.toFixed(2)}% ${insetH.toFixed(2)}% ${insetV.toFixed(2)}% ${insetH.toFixed(2)}%)`;
     if (cinemaPhoto) cinemaPhoto.style.transform = `scale(${(1.18 - expandP * 0.14).toFixed(4)})`;
-    if (cinemaScrim) cinemaScrim.style.opacity = (0.35 + p * 0.35).toFixed(3);
+    if (cinemaScrim) cinemaScrim.style.opacity = Math.min(1, 0.6 + p * 0.6).toFixed(3);
+    cinemaSection.classList.toggle('is-full', insetV < 6);
     const splitShift = (p - 0.15) * 90;
     const linesFade = 1 - clamp((p - 0.5) / 0.22, 0, 1);
     if (cinemaLineLeft) { cinemaLineLeft.style.transform = `translate3d(${(-splitShift).toFixed(1)}px, 0, 0)`; cinemaLineLeft.style.opacity = linesFade.toFixed(3); }
@@ -642,8 +645,7 @@ const LINE = {
     panel.addEventListener('click', (e) => { if (!e.target.closest('a')) activatePanel(panel); });
   });
 
-  // 五感互動舞台（#sensory-stage）
-  const sensoryStageEl = document.getElementById('sensory-stage');
+  // 五個品牌感受層次（#sensory-stage，雙圖切換）
   const sensoryRows = $$('.sensory-row');
   const imgA = document.getElementById('sensory-img-a');
   const imgB = document.getElementById('sensory-img-b');
@@ -664,12 +666,13 @@ const LINE = {
         r.classList.toggle('is-active', on);
         r.setAttribute('aria-selected', String(on));
       });
+      document.getElementById('layer-panel')?.setAttribute('aria-labelledby', row.id);
       if (sensoryGlow && row.dataset.hue) sensoryGlow.style.setProperty('--glow-hue', row.dataset.hue);
       imgA?.parentElement?.classList.add('is-swapping');
       imgB?.parentElement?.classList.add('is-swapping');
       setTimeout(() => {
-        if (imgA && row.dataset.imgA) imgA.src = row.dataset.imgA;
-        if (imgB && row.dataset.imgB) imgB.src = row.dataset.imgB;
+        if (imgA && row.dataset.imgA) { imgA.src = row.dataset.imgA; imgA.alt = row.dataset.altA || ''; }
+        if (imgB && row.dataset.imgB) { imgB.src = row.dataset.imgB; imgB.alt = row.dataset.altB || ''; }
         if (sensoryTag && row.dataset.tag) sensoryTag.textContent = row.dataset.tag;
         if (sensoryCopy && row.dataset.copy) sensoryCopy.textContent = row.dataset.copy;
         imgA?.parentElement?.classList.remove('is-swapping');
@@ -682,6 +685,30 @@ const LINE = {
       row.addEventListener('focus', () => activateSense(row));
     });
   }
+
+  // 四步驟方法（#method-stage）：滑過、點擊或鍵盤上下鍵切換
+  const sensoryStageEl = document.getElementById('method-stage');
+  const methodTabs = $$('.method-row');
+  const activateMethod = (tab, focus = false) => {
+    methodTabs.forEach((t) => {
+      const on = t === tab;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls'))?.classList.toggle('is-active', on);
+    });
+    if (focus) tab.focus();
+  };
+  methodTabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => activateMethod(tab));
+    tab.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') activateMethod(tab); });
+    tab.addEventListener('keydown', (e) => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      activateMethod(methodTabs[(i + step + methodTabs.length) % methodTabs.length], true);
+    });
+  });
 
   // 速度感傾斜跑馬燈（#marquee-track-1 / #marquee-track-2）
   const marqueeInner1 = document.querySelector('#marquee-track-1 .marquee-inner');
@@ -834,4 +861,112 @@ const LINE = {
   }
 
   window.FPHome = { playIntro, closeIntro, openLightbox, closeLightbox, openConsult, closeConsult };
+})();
+
+/* 首頁主視覺：鏡頭不動、底片切換。進度條跑完（3.5 秒）就換下一張 */
+(() => {
+  const root = document.getElementById('hero-split');
+  if (!root) return;
+  const tabs = [...root.querySelectorAll('.hs-tab')], films = [...root.querySelectorAll('.hs-film')];
+  const act = root.querySelector('.hs-notes li:last-child strong'), LY = [84, 222, 360];
+  const caseEl = root.querySelector('.hs-case .hs-swap'), lineEl = root.querySelector('.hs-line .hs-swap'), pause = root.querySelector('.hs-pause');
+  const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  act.classList.add('hs-swap');
+  const paths = [...root.querySelectorAll('.hs-lines path')], dots = [...root.querySelectorAll('.hs-lines circle')];
+  const read = (t) => t.dataset.dots.split(' ').map((p) => p.split(',').map(Number));
+  let pos = read(tabs[0]), raf = 0;
+  const draw = () => pos.forEach(([x, y], i) => {
+    paths[i].setAttribute('d', 'M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'L405 ' + LY[i] + 'H428');
+    dots[i].setAttribute('cx', x.toFixed(1)); dots[i].setAttribute('cy', y.toFixed(1));
+  });
+  // 定位點 550ms 重新鎖定，橘線跟著彎折（等同 cubic-bezier(.22, 1, .36, 1)）
+  const lock = (to) => {
+    cancelAnimationFrame(raf);
+    if (mq.matches) { pos = to; draw(); return; }
+    const from = pos, t0 = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, Math.max(0, (now - t0) / 550)), e = 1 - Math.pow(1 - p, 5);
+      pos = to.map((q, i) => [from[i][0] + (q[0] - from[i][0]) * e, from[i][1] + (q[1] - from[i][1]) * e]);
+      draw();
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  };
+  let ready = mq.matches, tReady = 0;
+  let cur = 0, paused = mq.matches, hover = false, focus = false, seen = true, tFilm, tText;
+  const hold = () => {
+    root.classList.toggle('is-held', paused || hover || focus || !seen || document.hidden || !ready);
+    pause.classList.toggle('is-paused', paused);
+    pause.setAttribute('aria-label', paused ? '繼續自動播放' : '暫停自動播放');
+  };
+  const go = (n) => {
+    if (n === cur) return;
+    const t = tabs[n], d = t.dataset;
+    clearTimeout(tFilm); clearTimeout(tText);
+    films.forEach((f, i) => {
+      f.classList.toggle('is-prev', i === cur); f.classList.toggle('is-active', i === n);
+      if (i === n) f.removeAttribute('aria-hidden'); else f.setAttribute('aria-hidden', 'true');
+    });
+    tFilm = setTimeout(() => films.forEach((f) => f.classList.remove('is-prev')), 700);
+    tabs.forEach((b, i) => { b.classList.toggle('is-active', i === n); b.setAttribute('aria-pressed', String(i === n)); });
+    lock(read(t));
+    const text = [caseEl, lineEl, act];
+    text.forEach((e) => e.classList.add('is-out'));
+    tText = setTimeout(() => {
+      caseEl.textContent = 'CASE 0' + (n + 1) + ' · ' + d.name; lineEl.textContent = d.line; act.textContent = d.act;
+      text.forEach((e) => e.classList.remove('is-out'));
+    }, 280);
+    cur = n;
+  };
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => go(i));
+    b.querySelector('i').addEventListener('animationend', () => { if (i === cur) go((cur + 1) % tabs.length); });
+  });
+  pause.addEventListener('click', () => { paused = !paused; hold(); });
+  root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; hold(); } });
+  root.addEventListener('pointerleave', () => { hover = false; hold(); });
+  root.addEventListener('focusin', (e) => { focus = e.target !== pause && e.target.matches(':focus-visible'); hold(); });
+  root.addEventListener('focusout', () => { focus = false; hold(); });
+  document.addEventListener('visibilitychange', hold);
+  // 進場動畫（約 3.8 秒）跑完才開始計時輪播
+  const reveal = () => {
+    const on = document.body.classList.contains('hero-revealed');
+    if (on && !ready && !tReady) tReady = setTimeout(() => { ready = true; tReady = 0; hold(); }, 3800);
+    if (!on) { clearTimeout(tReady); tReady = 0; ready = false; hold(); }
+  };
+  reveal();
+  new MutationObserver(reveal).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; hold(); }, { threshold: .25 }).observe(root);
+  if (!mq.matches) { pause.hidden = false; root.classList.add('is-auto'); }
+  hold();
+})();
+
+/* 四大能力：點選或滑過圓圈切換（不自動輪播） */
+(() => {
+  const root = document.getElementById('orbs');
+  if (!root) return;
+  const orbs = [...root.querySelectorAll('.orb')], ds = [...root.querySelectorAll('.od')];
+  const hoverable = window.matchMedia('(hover: hover)').matches;
+  const labels = [...root.querySelectorAll('.orb-label')];
+  let cur = 0;
+  const show = (n) => {
+    if (n === cur) return;
+    orbs.forEach((o, i) => { o.classList.toggle('is-active', i === n); o.setAttribute('aria-pressed', String(i === n)); });
+    labels.forEach((l, i) => l.classList.toggle('is-active', i === n));
+    ds.forEach((d, i) => { d.hidden = i !== n; d.classList.toggle('is-active', i === n); });
+    cur = n;
+  };
+  orbs.forEach((o, i) => {
+    o.addEventListener('click', () => { show(i); });
+    if (hoverable) o.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { show(i); } });
+    o.addEventListener('focus', () => { show(i); });
+  });
+  labels.forEach((l, i) => {
+    l.addEventListener('click', () => { show(i); });
+    if (hoverable) l.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { show(i); } });
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { root.classList.add('is-in'); io.disconnect(); } }), { threshold: .35 });
+    io.observe(root);
+  } else root.classList.add('is-in');
 })();

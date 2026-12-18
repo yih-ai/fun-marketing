@@ -1,6 +1,6 @@
 # 有趣企劃 FUN PROJECT
 
-> 有趣企劃 FUN PROJECT（有趣企劃品牌行銷顧問有限公司）是台北的品牌行銷與數位顧問團隊。從品牌定位、攝影內容與公關活動，到品牌官網、LINE Bot、LINE 會員經營與數據分析自動化，陪餐飲與生活風格品牌被看見、被記住，也讓顧客再回來。品牌標語：「讓品牌被感受。」
+> 有趣企劃（FUN PROJECT）為台北品牌策略與整合行銷顧問公司，服務涵蓋精品餐飲、高端生活風格及消費品牌。以品牌策略為核心，整合內容創意、媒體策略、CRM 顧客數據分析與 AI 行銷科技，結合品牌美學與商業洞察，協助企業建立品牌差異化、提升市場競爭力，驅動長期商業成長。品牌標語：「讓品牌被感受，讓成長有跡可循。」／「感受讓人靠近，策略讓人選擇。」（Feeling attracts. Facts convert.）
 
 - 網站：https://www.funmkt.com/
 - 聯絡：Anya@funmkt.com（專案洽詢表單：https://www.funmkt.com/contact/）
@@ -8,37 +8,47 @@
 - Instagram：https://www.instagram.com/funmkt.co/
 - Facebook：https://www.facebook.com/profile.php?id=61565634557685
 - 主要產業：餐飲品牌（https://www.funmkt.com/industries/restaurant/）；美容、SPA 與生活風格品牌（https://www.funmkt.com/industries/lifestyle-beauty/）
-- 方法：品牌成長三階段（品牌被感受 → 顧客走進來 → 顧客再回來）；品牌五感（視覺、聲音、氣味、味覺、觸感）
-- 團隊：創辦人 Anya Ho（品牌策略）、May Lin（內容・媒體・Campaign）、品牌攝影師（攝影・影像製作）、Jimmy Wu（AI Tech Lead）、Hailey Ho（數據分析・AI 應用）
+- 方法：洞察 → 假設 → 測試 → 回饋；顧客旅程：認識 → 考慮 → 轉換 → 回訪；五個品牌感受層次：鬆弛感、原生感、存在感、社交感、氛圍感
+- 合作模式：專案型合作、長期行銷合作、年度整合顧問
+- 團隊：Anya Ho（創辦人・品牌策略）、May Lin（媒體與內容策略）、攝影製作團隊、Jimmy Wu 與 Hailey Ho（AI 與數據智慧團隊）
 
-## 服務：品牌與體驗
+## 服務：品牌策略
 
 - [品牌策略顧問](https://www.funmkt.com/services/brand-strategy/)：先說清楚你是誰，品牌才會被記住。協助品牌釐清定位、核心價值、目標受眾與溝通語言。
+
+## 服務：內容與創意
+
 - [品牌內容製作](https://www.funmkt.com/services/content-production/)：把品牌的氣味，拍成看得見的畫面。提供品牌形象攝影、短影音 Reels 與 AI 影片製作。
 - [社群與整合行銷](https://www.funmkt.com/services/social-marketing/)：在社群裡，被看見之後也被記住。以品牌策略為核心規劃 Instagram 內容支柱、Campaign 與數位廣告。
 - [公關活動與品牌體驗](https://www.funmkt.com/services/pr-event/)：讓品牌故事，變成被體驗的那一刻。企劃媒體鑑賞會、新品發表、開幕活動與五感策展。
 - [KOL／KOC 行銷](https://www.funmkt.com/services/kol-marketing/)：找到真正適合的人，而不只是流量。依品牌契合度規劃創作者與口碑合作。
 
-## 服務：數位與顧客經營
+## 服務：媒體與成效
+
+- [數位廣告投放](https://www.funmkt.com/services/media-buying/)：有趣企劃的數位廣告投放服務，以消費者行為出發，透過 Meta 與 Google Ads 精準溝通目標族群，持續測試素材與追蹤轉換，並把預約、訂購與加入會員等結果接回報表。
+- [SEO 與 AI 搜尋](https://www.funmkt.com/services/ai-search/)：有趣企劃的 SEO 與 AI 搜尋服務，從官網技術、資訊架構到跨平台品牌資訊一起整理，讓品牌在搜尋與 AI 回答中被正確理解。
+
+## 服務：數據與 AI
 
 - [網站與數位體驗](https://www.funmkt.com/services/web-digital/)：讓網站成為品牌的第一個門面。設計與建置品牌官網、多語網站、線上訂購預約與 SEO。
 - [會員經營與 CRM](https://www.funmkt.com/services/crm-membership/)：第一次來是因為好奇，第二次來是因為被記得。整合 LINE OA 會員、顧客分群與回購喚醒行銷。
 - [數據分析、LINE Bot 與流程自動化](https://www.funmkt.com/services/data-automation/)：把每天花在 Excel 的時間，還給你。提供營收與門市儀表板、自動報表、客製 LINE Bot（自動接單、訂位／訂單通知、會員查詢）、LINE MINI App 與 AI 客服知識庫。
-- [合作流程](https://www.funmkt.com/services/process/)：6 階段合作流程，從免費 60 分鐘初次討論開始。
+
+- [合作流程](https://www.funmkt.com/services/process/)：需求了解、提案與報價、簽約與執行、驗收與請款；初次討論免費，約 60 分鐘。
 
 ## 案例
 
 - [THANN](https://www.funmkt.com/work/thann/)：香氛品牌每月社群內容製作，以產品情境攝影與 Reels 建立自然、安靜且一致的品牌氣質。
-- [ERAM](https://www.funmkt.com/work/eram/)：日本香氛品牌媒體鑑賞會，以「策展＋五感」把抽象香氣變成可體驗的敘事。
-- [ARGO Yacht Club](https://www.funmkt.com/work/argo-yacht-club/)：把專業遊艇展，轉化為高端生活方式的媒體對話。
-- [LE CLUBHOUSE](https://www.funmkt.com/work/le-clubhouse/)：高爾夫複合式生活選品店的開幕與品牌體驗。
+- [CharPard 夏栢悅](https://www.funmkt.com/work/charpard/)：無酒精飲品的社群平面拍攝與品牌媒體活動。
 
 ## 常見問題（FAQ）
 
-- **有趣企劃是什麼樣的公司？** 我們是台北的品牌行銷與數位顧問團隊，客戶以餐飲品牌為主，也服務香氛、美容與生活風格品牌。服務從品牌策略、內容與公關，延伸到官網、LINE Bot、會員經營與數據分析。
+- **有趣企劃是什麼樣的公司？** 我們是台北的品牌行銷與數位顧問團隊，以品牌策略為核心，整合內容與創意、媒體與成效、數據與 AI 四大能力。客戶以餐飲品牌為主，也服務香氛、美容與生活風格品牌。
+- **你們怎麼驗證創意有沒有效？** 我們用洞察、假設、測試、回饋四個步驟。先依商業目標約定可取得、可解讀的指標，再以素材與受眾測試收集反應，最後回顧成效並調整資源配置。
+- **GEO 和 AIO 是什麼？** GEO 是讓 ChatGPT、Gemini 等 AI 工具更容易正確理解與引用品牌；AIO 是針對 Google 搜尋的 AI 摘要。兩者的基礎都是好的內容與 SEO，我們不保證特定排名或一定被引用。
 - **可以只做其中一項服務嗎？** 可以。每項服務都能單獨合作，我們也會依你的目標建議需要的組合。
 - **合作從哪裡開始？** 從一次免費的初次討論（約 60 分鐘）開始。了解你的現況與目標後，我們會提出做法、時程與報價。
-- **費用怎麼計算？** 依交付範圍而定，可以是單次專案、年度顧問或月／年維護。我們不在了解需求前報價。
+- **費用怎麼計算？** 依交付範圍而定，合作模式有專案型、長期行銷合作與年度整合顧問三種。廣告預算由品牌直接支付給平台，不包含在服務費內。我們不在了解需求前報價。
 
 ## 其他頁面
 
