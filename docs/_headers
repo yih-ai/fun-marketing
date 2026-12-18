@@ -22,6 +22,8 @@
   Cache-Control: public, max-age=604800
 /apple-touch-icon.png
   Cache-Control: public, max-age=604800
+/favicon-32.png
+  Cache-Control: public, max-age=604800
 
 # 不讓 workers.dev 預覽網址被搜尋引擎收錄（只收錄 www.funmkt.com）
 https://:project.:subdomain.workers.dev/*

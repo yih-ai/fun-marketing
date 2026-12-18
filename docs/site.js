@@ -64,6 +64,9 @@ const LINE = {
     if (p !== '/' && here.startsWith(p) && a.classList.contains('nav-link')) a.setAttribute('aria-current', 'page');
     if (p === here) a.setAttribute('aria-current', 'page');
   });
+  [['menu-services', '/services/'], ['menu-industries', '/industries/']].forEach(([id, base]) => {
+    if (here.startsWith(base)) document.querySelector(`.nav-trigger[aria-controls="${id}"]`)?.setAttribute('aria-current', 'true');
+  });
 
   // Sticky Header 捲動細線
   const header = document.querySelector('.site-header');
@@ -107,6 +110,7 @@ const LINE = {
   if (burger && mm) {
     mm.setAttribute('inert', '');
     burger.addEventListener('click', (e) => { e.preventDefault(); setMenu(!mm.classList.contains('is-open')); });
+    burger.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); setMenu(!mm.classList.contains('is-open')); } });
     mm.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
     window.matchMedia('(min-width: 1081px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
   }
@@ -204,57 +208,6 @@ const LINE = {
     window.addEventListener('resize', onScroll, { passive: true });
   }
   if (reduce && steps.length) steps.forEach((s) => s.classList.add('on'));
-
-  // 案例篩選（/work/）
-  const filterBox = document.querySelector('[data-filters]');
-  if (filterBox) {
-    const cards = $$('.case-card[data-industry]');
-    const status = document.querySelector('.filter-status');
-    const groups = [{ key: 'industry', label: '產業' }, { key: 'services', label: '服務' }];
-    const state = { industry: '全部', services: '全部' };
-    const valuesOf = (card, key) => (card.dataset[key] || '').split('|').map((s) => s.trim()).filter(Boolean);
-    const apply = () => {
-      let shown = 0;
-      cards.forEach((c) => {
-        const ok = groups.every((g) => state[g.key] === '全部' || valuesOf(c, g.key).includes(state[g.key]));
-        const was = !c.classList.contains('is-hidden');
-        c.classList.toggle('is-hidden', !ok);
-        if (ok) {
-          shown += 1;
-          if (!was && !reduce) { c.classList.remove('is-entering'); void c.offsetWidth; c.classList.add('is-entering'); }
-          c.querySelectorAll('[data-reveal], .media[data-reveal]').forEach((el) => el.classList.add('in'));
-        }
-      });
-      if (status) status.textContent = shown ? `顯示 ${shown} 個案例` : '這個組合目前還沒有公開的案例，換個條件看看。';
-    };
-    if (cards.length > 1) {
-      groups.forEach((g) => {
-        const counts = new Map();
-        cards.forEach((c) => valuesOf(c, g.key).forEach((v) => counts.set(v, (counts.get(v) || 0) + 1)));
-        if (counts.size < 2) return;
-        const wrap = document.createElement('div');
-        wrap.className = 'filter-group';
-        wrap.setAttribute('role', 'group');
-        wrap.setAttribute('aria-label', `依${g.label}篩選`);
-        wrap.innerHTML = `<span>${g.label}</span>`;
-        ['全部', ...counts.keys()].forEach((v) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'chip';
-          b.setAttribute('aria-pressed', String(v === '全部'));
-          b.innerHTML = v === '全部' ? '全部' : `${v}<span class="c">${counts.get(v)}</span>`;
-          b.addEventListener('click', () => {
-            state[g.key] = v;
-            wrap.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-            apply();
-          });
-          wrap.appendChild(b);
-        });
-        filterBox.appendChild(wrap);
-      });
-      if (filterBox.children.length) { filterBox.hidden = false; if (status) status.hidden = false; }
-    }
-  }
 
   /* ========================================================================
      3. 全站共用：雙層彈簧阻尼游標＋按鈕微磁吸
@@ -409,6 +362,7 @@ const LINE = {
     if (percentEl) percentEl.textContent = '100%';
     document.body.classList.remove('is-intro-locked');
     document.body.classList.add('hero-revealed');
+    document.documentElement.classList.remove('intro-pending');
     if (!introEl) return;
     if (instant || reduce) { introEl.classList.add('is-done'); return; }
     introEl.classList.add('is-exiting');
@@ -428,6 +382,9 @@ const LINE = {
     document.body.classList.remove('hero-revealed');
     slides.forEach((el) => el.classList.remove('is-active'));
     void introEl.offsetWidth;
+    document.documentElement.classList.remove('intro-pending');
+    try { sessionStorage.setItem('fpIntroSeen', '1'); } catch (err) { /* 無痕模式 */ }
+    skipBtn?.focus({ preventScroll: true });
 
     const startTime = performance.now();
     const tick = () => {
@@ -473,9 +430,10 @@ const LINE = {
         return ref.origin === window.location.origin && ref.pathname !== window.location.pathname && !/\/(index\.html)?$/.test(ref.pathname);
       } catch { return false; }
     })();
-    if (isReturningFromSubpage || !INTRO_AUTOPLAY) {
+    if (!(window.__fpIntroPlay && INTRO_AUTOPLAY) || isReturningFromSubpage) {
       closeIntro(true);
     } else {
+      slides.slice(0, 6).forEach((img) => { img.loading = 'eager'; });
       const waiters = slides.slice(0, 6).map((img) => img.complete ? Promise.resolve() : new Promise((res) => {
         img.addEventListener('load', res, { once: true });
         img.addEventListener('error', res, { once: true });
@@ -637,86 +595,7 @@ const LINE = {
   lightboxCloseBtn?.addEventListener('click', closeLightbox);
   document.getElementById('lightbox-backdrop')?.addEventListener('click', closeLightbox);
 
-  // 服務三聯版（#triptych）
-  const triptychPanels = $$('#triptych .tpanel');
-  const activatePanel = (panel) => triptychPanels.forEach((p) => p.classList.toggle('is-active', p === panel));
-  triptychPanels.forEach((panel) => {
-    panel.addEventListener('pointerenter', () => activatePanel(panel));
-    panel.addEventListener('focus', () => activatePanel(panel));
-    panel.addEventListener('click', (e) => { if (!e.target.closest('a')) activatePanel(panel); });
-  });
-
-  // 五個品牌感受層次（#sensory-stage，雙圖切換）
-  const sensoryRows = $$('.sensory-row');
-  const imgA = document.getElementById('sensory-img-a');
-  const imgB = document.getElementById('sensory-img-b');
-  const sensoryTag = document.getElementById('sensory-tag');
-  const sensoryCopy = document.getElementById('sensory-copy');
-  let activeSenseIdx = '0';
-
-  if (sensoryRows.length) {
-    sensoryRows.forEach((row) => {
-      if (row.dataset.imgA) { const im = new Image(); im.src = row.dataset.imgA; }
-      if (row.dataset.imgB) { const im = new Image(); im.src = row.dataset.imgB; }
-    });
-    const activateSense = (row) => {
-      if (!row || row.dataset.senseIdx === activeSenseIdx) return;
-      activeSenseIdx = row.dataset.senseIdx;
-      sensoryRows.forEach((r) => {
-        const on = r === row;
-        r.classList.toggle('is-active', on);
-        r.setAttribute('aria-selected', String(on));
-      });
-      document.getElementById('layer-panel')?.setAttribute('aria-labelledby', row.id);
-      const sensoryCount = document.getElementById('sensory-count');
-      if (sensoryCount) sensoryCount.textContent = `${String(Number(row.dataset.senseIdx) + 1).padStart(2, '0')} / ${String(sensoryRows.length).padStart(2, '0')}`;
-      const sensoryList = row.parentElement;
-      if (sensoryList && getComputedStyle(sensoryList).flexDirection === 'row') {
-        const target = row.offsetLeft - (sensoryList.clientWidth - row.offsetWidth) / 2;
-        sensoryList.scrollTo({ left: Math.max(0, target), behavior: reduce ? 'auto' : 'smooth' });
-      }
-      if (sensoryGlow && row.dataset.hue) sensoryGlow.style.setProperty('--glow-hue', row.dataset.hue);
-      imgA?.parentElement?.classList.add('is-swapping');
-      imgB?.parentElement?.classList.add('is-swapping');
-      setTimeout(() => {
-        if (imgA && row.dataset.imgA) { imgA.src = row.dataset.imgA; imgA.alt = row.dataset.altA || ''; }
-        if (imgB && row.dataset.imgB) { imgB.src = row.dataset.imgB; imgB.alt = row.dataset.altB || ''; }
-        if (sensoryTag && row.dataset.tag) sensoryTag.textContent = row.dataset.tag;
-        if (sensoryCopy && row.dataset.copy) sensoryCopy.textContent = row.dataset.copy;
-        imgA?.parentElement?.classList.remove('is-swapping');
-        imgB?.parentElement?.classList.remove('is-swapping');
-      }, 160);
-    };
-    sensoryRows.forEach((row) => {
-      row.addEventListener('pointerenter', () => activateSense(row));
-      row.addEventListener('click', () => activateSense(row));
-      row.addEventListener('focus', () => activateSense(row));
-    });
-  }
-
-  // 四步驟方法（#method-stage）：滑過、點擊或鍵盤上下鍵切換
   const sensoryStageEl = document.getElementById('method-stage');
-  const methodTabs = $$('.method-row');
-  const activateMethod = (tab, focus = false) => {
-    methodTabs.forEach((t) => {
-      const on = t === tab;
-      t.classList.toggle('is-active', on);
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls'))?.classList.toggle('is-active', on);
-    });
-    if (focus) tab.focus();
-  };
-  methodTabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => activateMethod(tab));
-    tab.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') activateMethod(tab); });
-    tab.addEventListener('keydown', (e) => {
-      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      if (!step) return;
-      e.preventDefault();
-      activateMethod(methodTabs[(i + step + methodTabs.length) % methodTabs.length], true);
-    });
-  });
 
   // 速度感傾斜跑馬燈（#marquee-track-1 / #marquee-track-2）
   const marqueeInner1 = document.querySelector('#marquee-track-1 .marquee-inner');
@@ -725,6 +604,7 @@ const LINE = {
   let marqueeX2 = 0;
   let lastScrollY = window.scrollY;
   let smoothVelocity = 0;
+  window.addEventListener('resize', () => { if (marqueeInner1) marqueeInner1._half = 0; if (marqueeInner2) marqueeInner2._half = 0; }, { passive: true });
 
   const updateVelocityMarquee = () => {
     if (!marqueeInner1 && !marqueeInner2) return;
@@ -738,7 +618,7 @@ const LINE = {
     const skew1 = clamp(-smoothVelocity * 0.44, -16, 16);
     const skew2 = clamp(smoothVelocity * 0.36, -14, 14);
     if (marqueeInner1) {
-      const half1 = marqueeInner1.scrollWidth / 2;
+      const half1 = marqueeInner1._half || (marqueeInner1._half = marqueeInner1.scrollWidth / 2);
       if (half1 > 0) {
         marqueeX1 -= 0.85 + absVel * 0.48;
         if (marqueeX1 <= -half1) marqueeX1 += half1;
@@ -746,7 +626,7 @@ const LINE = {
       }
     }
     if (marqueeInner2) {
-      const half2 = marqueeInner2.scrollWidth / 2;
+      const half2 = marqueeInner2._half || (marqueeInner2._half = marqueeInner2.scrollWidth / 2);
       if (half2 > 0) {
         marqueeX2 += 0.65 + absVel * 0.4;
         if (marqueeX2 >= 0) marqueeX2 -= half2;
@@ -789,7 +669,24 @@ const LINE = {
   document.getElementById('consult-backdrop')?.addEventListener('click', closeConsult);
 
   // 全域鍵盤控制（燈箱左右切換＋Escape 關閉）
+  const trapFocus = (box, e) => {
+    if (!box || e.key !== 'Tab') return false;
+    const f = [...box.querySelectorAll('a[href], button:not([disabled]), input:not([type="hidden"]):not([tabindex="-1"]), select, textarea, [tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null);
+    if (!f.length) return false;
+    const first = f[0], last = f[f.length - 1];
+    if (!box.contains(document.activeElement)) { e.preventDefault(); first.focus(); return true; }
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); return true; }
+    if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); return true; }
+    return false;
+  };
   window.addEventListener('keydown', (e) => {
+    const introOpen = introEl && !introEl.classList.contains('is-done') && !introEl.classList.contains('is-exiting');
+    if (introOpen) {
+      if (e.key === 'Escape') { e.preventDefault(); closeIntro(false); return; }
+      if (trapFocus(introEl, e)) return;
+    }
+    if (isLightboxOpen && trapFocus(lightboxEl, e)) return;
+    if (isConsultOpen && trapFocus(consultModal, e)) return;
     if (isLightboxOpen) {
       if (e.key === 'ArrowRight') { e.preventDefault(); renderLightboxSlide(lightboxIdx + 1, true); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); renderLightboxSlide(lightboxIdx - 1, true); }
@@ -863,9 +760,28 @@ const LINE = {
       updateScrollCinema();
       updateHorizontalGallery();
       updateVelocityMarquee();
-      requestAnimationFrame(animateFrame);
+      if (marqueeVisible || performance.now() < loopAwakeUntil) requestAnimationFrame(animateFrame);
+      else loopRunning = false;
     };
-    requestAnimationFrame(animateFrame);
+    let loopRunning = false;
+    let loopAwakeUntil = 0;
+    let marqueeVisible = false;
+    const wakeLoop = () => {
+      loopAwakeUntil = performance.now() + 1600;
+      if (!loopRunning) { loopRunning = true; requestAnimationFrame(animateFrame); }
+    };
+    ['scroll', 'resize', 'wheel', 'touchmove', 'pointermove', 'pointerdown', 'keydown'].forEach((ev) => window.addEventListener(ev, wakeLoop, { passive: true }));
+    const mqEls = [marqueeInner1, marqueeInner2].filter(Boolean).map((el) => el.parentElement);
+    if (mqEls.length && 'IntersectionObserver' in window) {
+      const seen = new Set();
+      const mio = new IntersectionObserver((es) => {
+        es.forEach((x) => (x.isIntersecting ? seen.add(x.target) : seen.delete(x.target)));
+        marqueeVisible = seen.size > 0;
+        if (marqueeVisible) wakeLoop();
+      });
+      mqEls.forEach((el) => mio.observe(el));
+    } else if (mqEls.length) marqueeVisible = true;
+    wakeLoop();
   }
 
   window.FPHome = { playIntro, closeIntro, openLightbox, closeLightbox, openConsult, closeConsult };
@@ -993,7 +909,11 @@ const LINE = {
   const fChips = [...feel.querySelectorAll('.sm-chip')];
   const imgA = document.getElementById('sm-img-a'), imgB = document.getElementById('sm-img-b');
   const tag = document.getElementById('sm-tag'), copy = document.getElementById('sm-copy');
-  fChips.forEach((c) => { [c.dataset.imgA, c.dataset.imgB].forEach((u) => { if (u) { const im = new Image(); im.src = u; } }); });
+  const preloadFeel = () => fChips.forEach((c) => { [c.dataset.imgA, c.dataset.imgB].forEach((u) => { if (u) { const im = new Image(); im.src = u; } }); });
+  if ('IntersectionObserver' in window) {
+    const pio = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { preloadFeel(); pio.disconnect(); } }, { rootMargin: '600px 0px' });
+    pio.observe(feel);
+  } else preloadFeel();
   const showFeel = (chip) => {
     if (chip.classList.contains('is-active')) return;
     setSel(fChips, chip); center(chip);
