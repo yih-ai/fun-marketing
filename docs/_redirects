@@ -43,3 +43,10 @@
 /work/le-clubhouse /work/ 301
 /thank-you /thank-you/ 301
 /privacy /privacy/ 301
+# 舊網址轉到新網址
+/services/aio-geo/ /services/ai-search/ 301
+/services/aio-geo /services/ai-search/ 301
+/services/performance-ads/ /services/media-buying/ 301
+/services/performance-ads /services/media-buying/ 301
+/work/argo/ /work/ 301
+/work/argo /work/ 301
