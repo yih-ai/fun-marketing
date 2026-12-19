@@ -4,10 +4,10 @@
 @font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/dm-mono-latin-400-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 @font-face { font-family: 'DM Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/dm-mono-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 /* v3.62 自架中文字型（SIL Open Font License） */
-@font-face { font-family: 'Noto Serif TC'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/serif-tc-400.4cfd40d1.woff2') format('woff2'); }
-@font-face { font-family: 'Noto Serif TC'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/serif-tc-500.4cfd40d1.woff2') format('woff2'); }
-@font-face { font-family: 'Noto Sans TC'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/sans-tc-400.4cfd40d1.woff2') format('woff2'); }
-@font-face { font-family: 'Noto Sans TC'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/sans-tc-500.4cfd40d1.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Serif TC'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/serif-tc-400.9438fed6.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Serif TC'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/serif-tc-500.9438fed6.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Sans TC'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/sans-tc-400.9438fed6.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Sans TC'; font-style: normal; font-weight: 500; font-display: swap; src: url('/assets/fonts/sans-tc-500.9438fed6.woff2') format('woff2'); }
 /* ==========================================================================
    有趣企劃 FUN PROJECT — 全站樣式（2026 改版）
    ──────────────────────────────────────────────────────────────────────────
@@ -2675,3 +2675,6 @@ html.intro-pending, html.intro-pending body { overflow: hidden; }
 .mega p.mh { margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font: 500 13px/1.4 var(--sans); letter-spacing: .02em; color: var(--muted); }
 .mega p.mh.mega-h2 { margin-top: 26px; }
 .mm-sub p.mh { margin: 12px 0 4px; font: 500 12px/1.4 var(--sans); letter-spacing: .02em; color: var(--muted); }
+
+/* v3.73 案例卡：「看…案例」文字讓點擊穿透到整張卡的連結 */
+.case-body span.link { pointer-events: none; }
