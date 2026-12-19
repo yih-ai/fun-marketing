@@ -2670,3 +2670,8 @@ html.intro-pending, html.intro-pending body { overflow: hidden; }
 .svc-row .num, .chapters .num { color: #af4b3a; }
 .section--sand .svc-row .num, .section--sand .chapters .num { color: #7e330f; }
 .section--dark .svc-row .num, .section--dark .chapters .num { color: #e98b78; }
+
+/* v3.66 選單分類標題改為一般文字，維持原外觀 */
+.mega p.mh { margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font: 500 13px/1.4 var(--sans); letter-spacing: .02em; color: var(--muted); }
+.mega p.mh.mega-h2 { margin-top: 26px; }
+.mm-sub p.mh { margin: 12px 0 4px; font: 500 12px/1.4 var(--sans); letter-spacing: .02em; color: var(--muted); }
